@@ -1,305 +1,890 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free WhatsApp QR Code Generator - Direct Chat Link Maker</title>
-  <meta name="description" content="Free WhatsApp QR Code Generator – create a scannable WhatsApp chat link QR so customers can message your business instantly without saving your number. High-res PNG download, custom colors." />
-  <meta name="keywords" content="WhatsApp QR code, WhatsApp QR generator, wa.me QR, direct chat link, WhatsApp business QR, chat without saving number" />
-  <meta name="author" content="WiFi QR Tools" />
-  <link rel="canonical" href="https://example.com/whatsapp-qr.html" />
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- QRCode.js CDN (Cloudflare) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <style>
-    .neon-glow {
-      box-shadow: 0 0 6px #22d3ee, 0 0 14px #0891b2;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free WhatsApp QR Code Generator — Instant Click-to-Chat QR Maker</title>
+<meta name="description" content="Free WhatsApp QR code generator. Create a click-to-chat QR code with your phone number and a pre-filled message so customers can start a WhatsApp chat with one scan. 100% client-side, no upload, no sign-up, high-res PNG download.">
+<meta name="keywords" content="free WhatsApp QR code generator, create WhatsApp link QR code, WhatsApp click to chat QR, WhatsApp QR code maker, wa.me QR code, WhatsApp business QR code, chat QR code, QR code for WhatsApp">
+<meta name="author" content="Free QR Generator">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="referrer" content="no-referrer-when-downgrade" />
+<link rel="canonical" href="https://9501543997gurpreetsingh-maker.github.io/whatsapp-qr.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://9501543997gurpreetsingh-maker.github.io/whatsapp-qr.html">
+<meta property="og:title" content="Free WhatsApp QR Code Generator — Instant Click-to-Chat QR Maker">
+<meta property="og:description" content="Create a click-to-chat WhatsApp QR code with your phone number and a pre-filled message. 100% client-side, no upload, high-res PNG download.">
+<meta property="og:site_name" content="Free QR Generator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free WhatsApp QR Code Generator — Instant Click-to-Chat QR Maker">
+<meta name="twitter:description" content="Create a click-to-chat WhatsApp QR code with your phone number and a pre-filled message. 100% client-side, high-res PNG download.">
+<meta name="theme-color" content="#020617">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+      },
+      colors: {
+        slate: { 950: '#020617', 925: '#040b1a' }
+      }
     }
-    .qr-container canvas,
-    .qr-container img {
-      display: block;
-      width: 100% !important;
-      height: auto !important;
-      border-radius: 1rem;
-      background: #0f172a;
-      padding: 10px;
-      box-shadow: 0 0 18px rgba(34, 211, 238, 0.7);
+  }
+}
+</script>
+<style>
+  html { -webkit-text-size-adjust: 100%; }
+  body { background-color: #020617; }
+  .glow-cyan {
+    background-image:
+      radial-gradient(60rem 30rem at 50% -10%, rgba(34,211,238,.18), transparent 70%),
+      radial-gradient(40rem 20rem at 85% 10%, rgba(6,182,212,.14), transparent 70%);
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(148,163,184,.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148,163,184,.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+  .glass {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  #qrBox canvas,
+  #qrBox img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+  input::placeholder, textarea::placeholder { color: #64748b; }
+  input[type="color"] {
+    -webkit-appearance: none;
+    appearance: none;
+    border: none;
+    width: 100%;
+    height: 44px;
+    background: transparent;
+    cursor: pointer;
+  }
+  input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+  input[type="color"]::-webkit-color-swatch {
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 0.5rem;
+  }
+  input[type="color"]::-moz-color-swatch {
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 0.5rem;
+  }
+</style>
+
+<!-- FAQPage JSON-LD Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this WhatsApp QR code generator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The WhatsApp QR code generator on this page is completely free, requires no sign-up, no email address and no account. You can create unlimited WhatsApp click-to-chat QR codes, pre-fill any welcome message, customize the foreground and background colors, and download a PNG at any time. The tool is supported by a single small advertisement on the page; the QR generation itself is not gated, watermarked or limited in any way."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does a WhatsApp click-to-chat QR code work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The QR code encodes a wa.me link in the format https://wa.me/<countrycode><phonenumber>?text=<urlencoded message>. When someone scans it with their phone camera, the link opens in the WhatsApp app (or WhatsApp Web on desktop) and starts a new chat with your number, with the pre-filled message already typed in the input box. The user just taps send. The chat works even if the recipient is not saved in the scanner's contacts, and no API key, WhatsApp Business account or server is required to create the code."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need WhatsApp Business to use a WhatsApp QR code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A wa.me click-to-chat link works with any ordinary WhatsApp account, personal or Business. WhatsApp Business does offer some extra features like greeting messages, away messages, quick replies and a catalog, and it is a good idea for a shop or service business. But the QR code itself simply opens a normal chat. If you use WhatsApp Business, the same wa.me link will open the Business profile, and the customer will see your business name, hours and catalog automatically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I pre-fill a message in the WhatsApp QR code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The generator includes an optional Welcome Message field. Whatever you type there is URL-encoded and appended to the wa.me link as ?text=, so the customer's chat box is pre-filled with that message when the QR is scanned. Good examples are 'Hi, I would like to place an order', 'Hi, I saw your shop and I have a question', or 'Hi, I would like to book an appointment'. The message is not sent automatically — the customer can edit it before tapping send, which is exactly what you want."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where should I print or place my WhatsApp QR code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The downloaded PNG is high resolution (1024x1024 pixels with a quiet zone), so it prints cleanly at any size from a 5 cm table tent to an A4 poster. Common placements: a sticker on the shop counter or front door, a table tent in a restaurant, a card in a service business reception, a business card, a product packaging insert, a flyer or poster, a website or email signature, or an exhibition stand banner. Keep the code at least 2 cm wide for reliable scanning, avoid glossy laminate that reflects overhead lights, and test the printed code with both an iPhone and an Android phone before you print a large batch."
+      }
     }
-    .card-scan {
-      background-image: radial-gradient(circle at 30% 10%, rgba(34,211,238,0.15) 0%, transparent 70%);
-    }
-    input[type="color"] {
-      -webkit-appearance: none;
-      appearance: none;
-      border: none;
-      width: 100%;
-      height: 3rem;
-      background: transparent;
-      cursor: pointer;
-    }
-    input[type="color"]::-webkit-color-swatch-wrapper {
-      padding: 0;
-    }
-    input[type="color"]::-webkit-color-swatch {
-      border: 2px solid #0891b2;
-      border-radius: 0.75rem;
-      box-shadow: 0 0 12px #22d3ee;
-    }
-  </style>
+  ]
+}
+</script>
 </head>
-<body class="bg-slate-950 text-slate-200 font-sans antialiased">
 
-  <!-- Header with index link -->
-  <header class="border-b border-cyan-900/50 bg-slate-950/80 backdrop-blur sticky top-0 z-20">
-    <div class="max-w-5xl mx-auto px-5 py-4 flex justify-between items-center">
-      <a href="index.html" class="flex items-center gap-2 text-xl font-bold text-cyan-400 hover:text-cyan-300 transition">
-        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z" />
-        </svg>
-        <span class="tracking-tight">QR<span class="text-cyan-500">.gen</span></span>
-      </a>
-      <nav class="text-sm font-medium">
-        <a href="index.html" class="hover:text-cyan-300 transition px-3 py-1 rounded-full hover:bg-cyan-900/30">Home</a>
-      </nav>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+
+<!-- ================= NAVBAR ================= -->
+<header class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur-xl">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8" aria-label="Main navigation">
+    <a href="index.html" class="flex items-center gap-2.5 group">
+      <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-500/15 ring-1 ring-cyan-500/40 transition group-hover:bg-cyan-500/25">
+        <i class="fa-solid fa-qrcode text-cyan-400"></i>
+      </span>
+      <span class="text-base font-extrabold tracking-tight text-white">Free QR <span class="text-cyan-400">Generator</span></span>
+    </a>
+
+    <div class="hidden items-center gap-1 lg:flex">
+      <a href="index.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Home</a>
+      <a href="wifi-qr.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">WiFi QR</a>
+      <a href="whatsapp-qr.html" aria-current="page" class="rounded-lg bg-cyan-500/10 px-3 py-2 text-sm font-semibold text-cyan-300 ring-1 ring-cyan-500/30">WhatsApp QR</a>
+      <a href="bulk-qr.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Bulk QR</a>
+      <a href="about.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">About</a>
+      <a href="privacy.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Privacy</a>
+      <a href="contact.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Contact</a>
     </div>
-  </header>
 
-  <main class="max-w-5xl mx-auto px-5 py-10 space-y-16">
+    <button id="mobileMenuBtn" class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-300 ring-1 ring-white/10 lg:hidden" aria-label="Toggle navigation menu" aria-expanded="false">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </nav>
 
-    <!-- Hero + generator section -->
-    <section class="grid md:grid-cols-2 gap-10 items-start">
-      <!-- Left: form -->
-      <div class="bg-slate-900/60 p-6 rounded-3xl border border-cyan-800/60 card-scan shadow-2xl shadow-cyan-950/40">
-        <h1 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-cyan-500 mb-2">Free WhatsApp QR Code Generator</h1>
-        <p class="text-cyan-200/80 mb-6 text-sm flex items-center gap-2">
-          <span class="inline-block w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-          Direct chat link — no number saving required
+  <div id="mobileMenu" class="hidden border-t border-white/10 bg-slate-950 px-4 py-3 lg:hidden">
+    <div class="flex flex-col gap-1">
+      <a href="index.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">Home</a>
+      <a href="wifi-qr.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">WiFi QR Code Generator</a>
+      <a href="whatsapp-qr.html" class="rounded-lg bg-cyan-500/10 px-3 py-2 text-sm font-semibold text-cyan-300">WhatsApp QR Code Generator</a>
+      <a href="bulk-qr.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">Bulk QR</a>
+      <a href="about.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">About</a>
+      <a href="privacy.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">Privacy</a>
+      <a href="contact.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">Contact</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="relative overflow-hidden glow-cyan">
+  <div class="absolute inset-0 grid-bg pointer-events-none"></div>
+  <div class="relative mx-auto max-w-7xl px-4 pt-14 pb-10 sm:px-6 lg:px-8 lg:pt-20">
+    <div class="mx-auto max-w-3xl text-center">
+      <span class="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-cyan-300">
+        <i class="fa-brands fa-whatsapp text-[10px]"></i> 100% Client-Side · No Upload · No Sign-Up
+      </span>
+      <h1 class="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+        Free WhatsApp QR Code Generator
+        <span class="block bg-gradient-to-r from-cyan-400 to-sky-300 bg-clip-text text-transparent">Instant Click-to-Chat QR Maker</span>
+      </h1>
+      <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
+        Turn your WhatsApp number into a scannable QR code. Customers scan with their phone camera, WhatsApp opens with a
+        pre-filled message, and the chat starts in one tap. Perfect for shops, restaurants, service businesses and
+        creators. Everything is generated <strong class="font-semibold text-slate-200">inside your browser</strong> — your
+        number and message never leave your device.
+      </p>
+      <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="#generator" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-500 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:bg-cyan-400 sm:w-auto">
+          <i class="fa-solid fa-qrcode"></i> Create My WhatsApp QR
+        </a>
+        <a href="#guide" class="inline-flex w-full items-center justify-center gap-2 rounded-xl glass px-6 py-3 text-sm font-semibold text-slate-200 transition hover:border-cyan-500/50 sm:w-auto">
+          <i class="fa-solid fa-book-open text-cyan-400"></i> Read the Guide
+        </a>
+      </div>
+      <p class="mt-4 text-xs text-slate-500">
+        <i class="fa-solid fa-circle-check mr-1 text-cyan-400"></i> Works on iPhone and Android · Pre-filled message · High-res PNG download
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GENERATOR TOOL ================= -->
+<section id="generator" class="relative mx-auto max-w-7xl scroll-mt-24 px-4 pb-6 sm:px-6 lg:px-8">
+  <div class="glass overflow-hidden rounded-2xl shadow-2xl shadow-black/50">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
+      <div class="flex items-center gap-2.5">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/15 ring-1 ring-cyan-500/40">
+          <i class="fa-brands fa-whatsapp text-sm text-cyan-400"></i>
+        </span>
+        <div>
+          <h2 class="text-sm font-bold text-white">WhatsApp QR Code Generator</h2>
+          <p class="text-[11px] text-slate-500">Live preview · updates as you type · downloads a 1024px PNG</p>
+        </div>
+      </div>
+      <span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-semibold text-cyan-300">
+        <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-400"></span> Live
+      </span>
+    </div>
+
+    <div class="grid gap-6 p-5 lg:grid-cols-2 lg:p-6">
+      <!-- Left: inputs -->
+      <div class="space-y-4">
+        <div class="grid gap-4 sm:grid-cols-3">
+          <div class="sm:col-span-1">
+            <label for="countryCode" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-400">Country Code</label>
+            <input id="countryCode" type="tel" inputmode="numeric" autocomplete="off" spellcheck="false"
+              class="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-3 font-mono text-sm text-slate-100 outline-none transition focus:border-cyan-500/70 focus:ring-2 focus:ring-cyan-500/20"
+              placeholder="91">
+          </div>
+          <div class="sm:col-span-2">
+            <label for="phoneNumber" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-400">WhatsApp Number</label>
+            <input id="phoneNumber" type="tel" inputmode="numeric" autocomplete="off" spellcheck="false"
+              class="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-3 font-mono text-sm text-slate-100 outline-none transition focus:border-cyan-500/70 focus:ring-2 focus:ring-cyan-500/20"
+              placeholder="9876543210">
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-500">
+          Enter country code without the plus sign (e.g. <span class="font-mono text-cyan-300">91</span> for India,
+          <span class="font-mono text-cyan-300">1</span> for USA). Leading zeros in the local number are removed automatically.
         </p>
 
-        <div class="space-y-5">
-          <!-- Phone Number -->
+        <div>
+          <label for="message" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-400">Pre-filled Welcome Message <span class="font-normal normal-case text-slate-500">(optional)</span></label>
+          <textarea id="message" rows="3" spellcheck="true"
+            class="w-full resize-none rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-3 text-sm text-slate-100 outline-none transition focus:border-cyan-500/70 focus:ring-2 focus:ring-cyan-500/20"
+            placeholder="Hi! I'd like to know more about your products."></textarea>
+          <p class="mt-1.5 text-[11px] text-slate-500">The customer can edit this before sending — it just pre-fills the chat box.</p>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
           <div>
-            <label for="phone" class="block text-cyan-300 text-sm font-semibold mb-1">Phone Number (with country code)</label>
-            <input type="tel" id="phone" value="919876543210" placeholder="e.g. 919876543210" 
-                   class="w-full bg-slate-950 border border-cyan-800/70 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition" />
-            <p class="text-xs text-cyan-500/60 mt-1">No +, spaces, or dashes. Country code first (e.g. 91 for India, 1 for USA).</p>
+            <label for="fgColor" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-400">Foreground Color</label>
+            <input id="fgColor" type="color" value="#000000">
           </div>
-
-          <!-- Pre-filled Message -->
           <div>
-            <label for="message" class="block text-cyan-300 text-sm font-semibold mb-1">Pre‑filled Message (optional)</label>
-            <textarea id="message" rows="3" placeholder="Hi! I'd like to know more about your products." 
-                      class="w-full bg-slate-950 border border-cyan-800/70 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition resize-none">Hi! I'd like to know more about your products.</textarea>
+            <label for="bgColor" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-400">Background Color</label>
+            <input id="bgColor" type="color" value="#ffffff">
           </div>
+        </div>
 
-          <!-- Colors -->
-          <div class="grid grid-cols-2 gap-4">
-            <div>
-              <label for="fgColor" class="block text-cyan-300 text-sm font-semibold mb-1">Foreground</label>
-              <input type="color" id="fgColor" value="#22d3ee" class="rounded-xl" />
-              <p class="text-xs text-cyan-500/70 mt-1">Neon cyan default</p>
-            </div>
-            <div>
-              <label for="bgColor" class="block text-cyan-300 text-sm font-semibold mb-1">Background</label>
-              <input type="color" id="bgColor" value="#0f172a" class="rounded-xl" />
-              <p class="text-xs text-cyan-500/70 mt-1">Dark slate default</p>
-            </div>
+        <div class="rounded-xl border border-white/10 bg-slate-950/50 p-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Click-to-Chat Link</p>
+            <button id="copyLinkBtn" type="button"
+              class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-300 transition hover:border-cyan-500/40 hover:text-cyan-300">
+              <i class="fa-regular fa-copy"></i> Copy Link
+            </button>
           </div>
-
-          <!-- Download button -->
-          <button id="downloadBtn" 
-                  class="w-full mt-2 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-400 text-slate-950 font-bold py-3 px-4 rounded-xl transition duration-200 neon-glow flex items-center justify-center gap-2">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
-            </svg>
-            Download High‑Res PNG
-          </button>
-          <p class="text-xs text-center text-cyan-600/60">PNG • 1024×1024 • Print ready</p>
+          <code id="waLink" class="mt-1.5 block break-all font-mono text-[11px] text-cyan-300">https://wa.me/919876543210?text=Hello%20there</code>
         </div>
       </div>
 
-      <!-- Right: QR preview -->
-      <div class="flex flex-col items-center justify-center bg-slate-900/40 p-6 rounded-3xl border border-cyan-800/40 backdrop-blur-sm">
-        <h2 class="text-cyan-300 text-lg font-semibold mb-4 flex items-center gap-2">
-          <span class="w-2 h-2 bg-cyan-400 rounded-full"></span> Live QR Preview
-        </h2>
-        <div id="qrcode" class="qr-container w-full max-w-[280px] mx-auto flex justify-center"></div>
-        <p class="text-xs text-cyan-500/60 mt-4 text-center">Scan with WhatsApp or phone camera</p>
-        <p id="linkPreview" class="text-xs text-cyan-600/70 mt-3 break-all text-center max-w-full px-2 font-mono"></p>
-      </div>
-    </section>
+      <!-- Right: preview + download -->
+      <div class="flex flex-col">
+        <div class="glass rounded-2xl p-5 sm:p-6">
+          <div class="mb-3 flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Live QR Preview</span>
+            <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-cyan-400">
+              <i class="fa-solid fa-lock text-[10px]"></i> Generated in your browser
+            </span>
+          </div>
 
-    <!-- SEO Guide: ~300 words -->
-    <section class="prose prose-invert prose-cyan max-w-none bg-slate-900/30 p-8 rounded-3xl border border-cyan-900/40">
-      <h2 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-cyan-500 mb-4">How Small Businesses Use WhatsApp QR Codes to Win Customers</h2>
-      <div class="text-slate-300 space-y-4 text-base leading-relaxed">
-        <p><strong class="text-cyan-300">Instant conversations, zero friction:</strong> A WhatsApp QR code is a direct chat link disguised as a scannable square. Customers point their phone camera, tap the notification, and land straight in your WhatsApp chat with a pre-filled message. No number saving, no searching, no typos. For small shops, this removes the biggest barrier to starting a conversation — the awkward “can I have your number?” moment.</p>
-        <p><strong class="text-cyan-300">Shops, salons &amp; local services:</strong> Print your WhatsApp QR code on the counter, window, receipt, or business card. A customer who wants to book an appointment, check stock, or ask about delivery simply scans and sends a message. You reply from the same WhatsApp Business app you already use. It’s a lightweight CRM that customers already trust. Cafes put it on tables for order‑ahead requests; salons use it for appointment rescheduling; boutiques use it for size enquiries.</p>
-        <p><strong class="text-cyan-300">Marketing &amp; lead capture:</strong> Add the QR code to flyers, packaging inserts, or Instagram posts. Each scan is a potential lead that lands in your inbox with context — the pre-filled message can say “I’d like the 20% discount” or “Interested in the new collection.” Because the link follows the <code class="text-cyan-300 bg-slate-800 px-1.5 py-0.5 rounded">wa.me/919876543210?text=Hello</code> format, it works natively on iOS and Android with no app required on the customer side beyond WhatsApp itself.</p>
-        <p>This free WhatsApp QR code generator outputs a high‑resolution 1024×1024 PNG so your code stays crisp on everything from stickers to banners. Customize the foreground and background colors to match your brand — but always test‑scan before printing at scale. There is no sign‑up, no expiry, and no limit. Turn every scan into a conversation and every conversation into a customer.</p>
-        <p class="text-cyan-400/80 text-sm pt-2"><em>Pro tip: Keep messages short and friendly. Include your business name so customers recognise you instantly.</em></p>
-      </div>
-    </section>
-  </main>
+          <div class="flex items-center justify-center">
+            <div id="qrBox" class="hidden rounded-xl p-4" style="max-width: 280px;"></div>
+            <div id="qrEmpty" class="flex h-[280px] w-full max-w-[280px] flex-col items-center justify-center rounded-xl border border-dashed border-white/15 bg-slate-950/40 text-center">
+              <i class="fa-brands fa-whatsapp text-3xl text-slate-600"></i>
+              <p class="mt-3 text-sm font-medium text-slate-400">Enter a WhatsApp number to generate</p>
+              <p class="mt-1 text-xs text-slate-500">The QR preview appears here instantly.</p>
+            </div>
+          </div>
 
-  <!-- Footer with all links -->
-  <footer class="border-t border-cyan-900/50 bg-slate-950/90 mt-12">
-    <div class="max-w-5xl mx-auto px-5 py-8">
-      <div class="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm font-medium text-cyan-400/90">
-        <a href="index.html" class="hover:text-cyan-300 transition">Home</a>
-        <a href="wifi-qr.html" class="hover:text-cyan-300 transition">WiFi QR</a>
-        <a href="whatsapp-qr.html" class="hover:text-cyan-300 transition">WhatsApp QR</a>
-        <a href="bulk-qr.html" class="hover:text-cyan-300 transition">Bulk QR</a>
-        <a href="about.html" class="hover:text-cyan-300 transition">About</a>
-        <a href="privacy.html" class="hover:text-cyan-300 transition">Privacy</a>
-        <a href="contact.html" class="hover:text-cyan-300 transition">Contact</a>
-      </div>
-      <div class="text-center text-xs text-cyan-700/70 mt-6">
-        © 2025 QR Generator. Direct chat links without saving numbers.
+          <button id="downloadBtn" type="button" disabled
+            class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-500 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-50">
+            <i class="fa-solid fa-download"></i> Download PNG
+          </button>
+
+          <!-- Monetization Ad Slot (300x250) — right below the QR download button -->
+          <div style="text-align:center; margin: 24px auto;">
+            <p style="font-size: 10px; color: #94a3b8; margin-bottom: 6px; text-transform: uppercase;">Advertisement</p>
+            <div style="min-height:250px; min-width:300px; display:inline-block;">
+              <script>
+              (function(dvsd){
+              var d = document,
+                  s = d.createElement('script'),
+                  l = d.currentScript || d.scripts[d.scripts.length - 1];
+              s.settings = dvsd || {};
+              s.src = "\/\/unfoldedtrade.com\/bLXEV.s\/doGQlm0nY\/WCci\/oeTmI9dupZhUvlVkKPKT\/c\/3\/N-z\/AGx\/MAznchtBNfz-cT3\/MhD\/EA0oMSQh";
+              s.async = true;
+              s.referrerPolicy = 'no-referrer-when-downgrade';
+              l.parentNode.insertBefore(s, l);
+              })({})
+              </script>
+            </div>
+          </div>
+
+          <p class="mt-3 text-center text-[11px] text-slate-500">
+            1024 × 1024 px · with quiet zone · prints cleanly at any size
+          </p>
+        </div>
       </div>
     </div>
-  </footer>
+  </div>
 
-  <!-- QR generation + download logic -->
-  <script>
-    (function() {
-      const qrcodeContainer = document.getElementById('qrcode');
-      const phoneInput = document.getElementById('phone');
-      const messageInput = document.getElementById('message');
-      const fgColorInput = document.getElementById('fgColor');
-      const bgColorInput = document.getElementById('bgColor');
-      const downloadBtn = document.getElementById('downloadBtn');
-      const linkPreview = document.getElementById('linkPreview');
+  <p class="mt-4 text-center text-xs text-slate-500">
+    <i class="fa-solid fa-shield-halved mr-1 text-cyan-400"></i>
+    Your phone number and message are processed locally in this tab. Open DevTools → Network and verify zero requests while you type.
+  </p>
+</section>
 
-      let qrInstance = null;
+<!-- ================= SEO GUIDE ================= -->
+<section id="guide" class="mx-auto max-w-7xl scroll-mt-24 px-4 py-14 sm:px-6 lg:px-8">
+  <div class="grid gap-10 lg:grid-cols-3">
+    <div class="lg:col-span-2">
 
-      // Sanitize phone: strip everything except digits
-      function sanitizePhone(raw) {
-        return (raw || '').replace(/\D/g, '');
-      }
+      <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">How Businesses, Shops &amp; Creators Use WhatsApp QR Codes</h2>
+      <div class="mt-5 space-y-4 text-[15px] leading-relaxed text-slate-400">
+        <p>
+          WhatsApp is where India, Brazil, Indonesia, the UK and large parts of Europe actually talk to businesses. A
+          customer who wants to ask about a product, book an appointment or check an order does not want to fill out a
+          contact form and wait for an email reply. They want to tap a chat button. A WhatsApp QR code makes that button
+          physical: one scan, one tap, and the chat opens with the message already typed.
+        </p>
 
-      // Build wa.me URL with encoded message
-      function buildWhatsAppURL() {
-        const phone = sanitizePhone(phoneInput.value);
-        const message = messageInput.value || '';
-        const encoded = encodeURIComponent(message);
-        if (!phone) return '';
-        return message.trim()
-          ? `https://wa.me/${phone}?text=${encoded}`
-          : `https://wa.me/${phone}`;
-      }
+        <h3 class="mt-8 text-xl font-bold text-white">What a WhatsApp QR Code Actually Contains</h3>
+        <p>
+          The QR code encodes a <span class="font-mono text-cyan-300">wa.me</span> link in the format
+          <code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[0.85em] text-cyan-300">https://wa.me/919876543210?text=Hello%20there</code>.
+          The digits after <span class="font-mono text-cyan-300">wa.me/</span> are the country code plus the phone number,
+          with no spaces, plus signs or leading zeros. The optional
+          <span class="font-mono text-cyan-300">?text=</span> parameter is your pre-filled welcome message, URL-encoded so
+          spaces, emoji and punctuation survive the trip. When someone scans the code, their phone's camera or QR scanner
+          opens that link, WhatsApp launches, and the chat with your number opens with your message already in the input
+          box. The customer taps Send and the conversation starts. No API, no server, no Business account is required to
+          create the code.
+        </p>
 
-      // Generate QR with current inputs and color options
-      function generateQR() {
-        if (!qrcodeContainer) return;
-        qrcodeContainer.innerHTML = '';
+        <h3 class="mt-8 text-xl font-bold text-white">Retail Shops and Local Stores</h3>
+        <p>
+          A local shop lives on repeat customers asking things like "do you have this in medium?", "when is the next
+          delivery?" or "can you keep one aside for me?". A WhatsApp QR code stuck on the counter or the front door lets
+          them ask those questions without calling or standing in a queue. A simple sticker that says "Scan to chat with us
+          on WhatsApp" next to the code turns every walk-in customer into a contact you can message later. Because the
+          message is pre-filled with "Hi, I have a question about a product", the conversation starts with context and
+          you can route it to the right staff member.
+        </p>
 
-        const url = buildWhatsAppURL();
-        const fg = fgColorInput.value;
-        const bg = bgColorInput.value;
+        <h3 class="mt-8 text-xl font-bold text-white">Restaurants, Cafes and Cloud Kitchens</h3>
+        <p>
+          Restaurants use WhatsApp for table bookings, takeaway orders, catering enquiries and feedback. A QR code on each
+          table tent or on the menu card lets a diner start a booking or order chat without leaving the table. Cloud
+          kitchens that sell through Zomato or Swiggy can add a WhatsApp QR code to their packaging insert to move
+          repeat customers onto a direct channel, where there is no platform commission. A second code on the receipt for
+          feedback or complaints gives you a private support channel that is far faster than email.
+        </p>
 
-        // Update link preview
-        if (linkPreview) {
-          linkPreview.textContent = url || 'Enter a phone number to generate a link';
-        }
+        <h3 class="mt-8 text-xl font-bold text-white">Service Businesses: Salons, Clinics, Real Estate and Consultants</h3>
+        <p>
+          A salon or clinic reception is the highest-leverage place for a WhatsApp QR code. Walk-in customers scan it to
+          book or reschedule, and you collect their number in a channel you control. Real estate agents put the code on
+          listing boards and property flyers so a buyer can request a viewing immediately. Consultants, lawyers, tutors
+          and accountants add it to their business card or website footer so a prospect can start a conversation without
+          drafting an email. In every case the pre-filled message does the qualifying work: "Hi, I'd like to book a
+          consultation for [service]" arrives with enough context for you to reply usefully on the first message.
+        </p>
 
-        // If no phone, show placeholder message
-        if (!url) {
-          qrcodeContainer.innerHTML = '<p class="text-cyan-700 text-sm text-center py-8">Enter a phone number to generate the QR code</p>';
-          return;
-        }
+        <h3 class="mt-8 text-xl font-bold text-white">Content Creators, Influencers and Coaches</h3>
+        <p>
+          Creators use WhatsApp for fan communities, paid mentorship, collaboration enquiries and newsletter upgrades. A
+          WhatsApp QR code on a YouTube end screen, an Instagram story highlight or a podcast show notes page converts
+          much better than a "DM me" call to action, because it opens the app and pre-fills the message. Coaches add it to
+          the last slide of a course or the thank-you page of a lead magnet. Because the message is pre-filled, a creator
+          can tag enquiries automatically, e.g. "Hi, I saw the Reels reel about [topic]", and sort them with a WhatsApp
+          label or a quick reply.
+        </p>
 
-        try {
-          qrInstance = new QRCode(qrcodeContainer, {
-            text: url,
-            width: 280,
-            height: 280,
-            colorDark: fg,
-            colorLight: bg,
-            correctLevel: QRCode.CorrectLevel.H
-          });
-        } catch (e) {
-          console.warn('QR generation error:', e);
-          qrInstance = new QRCode(qrcodeContainer, {
-            text: url,
-            width: 280,
-            height: 280,
-            colorDark: "#22d3ee",
-            colorLight: "#0f172a",
-            correctLevel: QRCode.CorrectLevel.H
-          });
-        }
-      }
+        <h3 class="mt-8 text-xl font-bold text-white">Events, Conferences and Trade Shows</h3>
+        <p>
+          Trade show booths lose a surprising amount of time to typing numbers or handing out paper. A QR code on the booth
+          banner, on a table stand and on the back of a business card lets a visitor scan and immediately have the chat
+          open with a pre-filled "Hi, I met you at [event] and would like to know more" message. You can create a separate
+          QR code for each event so the pre-filled message carries the event name and lets you attribute leads without
+          any tracking pixel.
+        </p>
 
-      // Download high-res PNG (1024x1024)
-      function downloadHighResPNG() {
-        const url = buildWhatsAppURL();
-        if (!url) {
-          alert('Please enter a valid phone number first.');
-          return;
-        }
+        <h3 class="mt-8 text-xl font-bold text-white">How to Create a WhatsApp QR Code in 4 Steps</h3>
+        <p>
+          <strong class="text-slate-200">Step 1 — Enter the country code.</strong> Type the code without a plus sign,
+          e.g. <span class="font-mono text-cyan-300">91</span> for India, <span class="font-mono text-cyan-300">1</span>
+          for the USA, <span class="font-mono text-cyan-300">44</span> for the UK. This is the part people forget, and it
+          is the single most common reason a WhatsApp QR code fails to open the right chat.
+        </p>
+        <p>
+          <strong class="text-slate-200">Step 2 — Enter the phone number.</strong> Type the local number without the
+          leading zero. If you paste a number that already has a leading zero, this tool removes it automatically.
+          The encoded link appears below the fields, so you can verify it before downloading.
+        </p>
+        <p>
+          <strong class="text-slate-200">Step 3 — Add a pre-filled message.</strong> Keep it short and specific. Instead
+          of "Hi", use something like "Hi, I'd like to book an appointment" or "Hi, I have a question about an order".
+          The customer can edit the message before sending, so you are not putting words in their mouth — you are just
+          saving them the typing.
+        </p>
+        <p>
+          <strong class="text-slate-200">Step 4 — Download and print.</strong> Click Download PNG to get a 1024 × 1024
+          pixel image with a quiet zone around the code. Print at 5–8 cm for table tents, 10–15 cm for counter signs, and
+          larger for posters. Test the printed code with an iPhone and an Android phone before printing a batch, and avoid
+          glossy laminate that reflects overhead lights.
+        </p>
 
-        const tempDiv = document.createElement('div');
-        tempDiv.style.position = 'absolute';
-        tempDiv.style.left = '-9999px';
-        tempDiv.style.top = '-9999px';
-        document.body.appendChild(tempDiv);
+        <h3 class="mt-8 text-xl font-bold text-white">Printing and Placement Best Practices</h3>
+        <p>
+          Keep the code at least 2 cm wide; below that, cameras struggle in low light. Leave the white quiet zone intact
+          — cropping it breaks scanning. Use high-contrast colors; black on white is the most reliable, and brand colors
+          are fine as long as the contrast stays strong. Put the code where people actually stand when they want to chat:
+          the counter, the table, the door, the back of the business card, the packaging insert. Add a one-line call to
+          action like "Scan to chat on WhatsApp" so the visitor knows what will happen before they point their camera. If
+          you print a batch of stickers, test one from the batch, not just the on-screen preview.
+        </p>
+      </div>
 
-        const fg = fgColorInput.value;
-        const bg = bgColorInput.value;
+      <!-- Sidebar -->
+      <aside class="space-y-5">
+        <div class="glass rounded-2xl p-5">
+          <h3 class="flex items-center gap-2 text-sm font-bold text-cyan-300"><i class="fa-solid fa-circle-check"></i> What this tool creates</h3>
+          <ul class="mt-3 space-y-2 text-sm text-slate-300">
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-[10px] text-cyan-400"></i> Click-to-chat wa.me link QR code</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-[10px] text-cyan-400"></i> Optional pre-filled welcome message</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-[10px] text-cyan-400"></i> Works with personal or Business accounts</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-[10px] text-cyan-400"></i> Custom foreground / background colors</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-[10px] text-cyan-400"></i> 1024 × 1024 px PNG with quiet zone</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-[10px] text-cyan-400"></i> Copyable wa.me link for websites and email</li>
+          </ul>
+        </div>
 
-        new QRCode(tempDiv, {
-          text: url,
-          width: 1024,
-          height: 1024,
+        <div class="glass rounded-2xl p-5">
+          <h3 class="flex items-center gap-2 text-sm font-bold text-white"><i class="fa-solid fa-shield-halved text-cyan-400"></i> Privacy by architecture</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            No backend. No cookies. No fingerprinting. No server-side logging of your phone number or message. The QR code
+            is encoded by your own browser CPU; close the tab and the in-memory copy is gone.
+          </p>
+          <a href="privacy.html" class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+            Read the privacy policy <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+
+        <div class="glass rounded-2xl p-5">
+          <h3 class="flex items-center gap-2 text-sm font-bold text-white"><i class="fa-solid fa-lightbulb text-cyan-400"></i> Quick tips</h3>
+          <ul class="mt-2 space-y-2 text-sm leading-relaxed text-slate-400">
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Always include the country code (e.g. 91, 1, 44).</li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Keep the pre-filled message short and specific.</li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Print at least 2 cm wide for reliable scanning.</li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Test with both iPhone and Android before a print run.</li>
+          </ul>
+        </div>
+
+        <div class="glass rounded-2xl p-5">
+          <h3 class="flex items-center gap-2 text-sm font-bold text-white"><i class="fa-solid fa-qrcode text-cyan-400"></i> Other QR tools</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            Share your guest WiFi with a scannable QR code, or generate hundreds of QR codes at once for products and
+            events.
+          </p>
+          <div class="mt-3 flex flex-col gap-2">
+            <a href="wifi-qr.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+              WiFi QR Generator <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+            <a href="bulk-qr.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+              Bulk QR Generator <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="border-y border-white/10 bg-slate-925/60">
+  <div class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+    <h2 class="text-center text-2xl font-extrabold tracking-tight text-white sm:text-3xl">WhatsApp QR Code Generator — Frequently Asked Questions</h2>
+    <p class="mx-auto mt-3 max-w-2xl text-center text-[15px] leading-relaxed text-slate-400">
+      Everything you need to know about creating and using a WhatsApp click-to-chat QR code.
+    </p>
+
+    <div class="mt-9 space-y-4">
+      <details class="group glass rounded-xl p-5 open:border-cyan-500/30" open>
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-white">
+          <span><i class="fa-solid fa-circle-question mr-2 text-cyan-400"></i>Is this WhatsApp QR code generator free?</span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition group-open:rotate-180"></i>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          Yes. The WhatsApp QR code generator on this page is completely free, requires no sign-up, no email address and
+          no account. You can create unlimited WhatsApp click-to-chat QR codes, pre-fill any welcome message, customize
+          the foreground and background colors, and download a PNG at any time. The tool is supported by a single small
+          advertisement on the page; the QR generation itself is not gated, watermarked or limited in any way.
+        </p>
+      </details>
+
+      <details class="group glass rounded-xl p-5 open:border-cyan-500/30">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-white">
+          <span><i class="fa-solid fa-circle-question mr-2 text-cyan-400"></i>How does a WhatsApp click-to-chat QR code work?</span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition group-open:rotate-180"></i>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          The QR code encodes a wa.me link in the format
+          <span class="font-mono text-cyan-300">https://wa.me/&lt;countrycode&gt;&lt;phonenumber&gt;?text=&lt;urlencoded message&gt;</span>.
+          When someone scans it with their phone camera, the link opens in the WhatsApp app (or WhatsApp Web on desktop) and
+          starts a new chat with your number, with the pre-filled message already typed in the input box. The user just
+          taps send. The chat works even if the recipient is not saved in the scanner's contacts, and no API key, WhatsApp
+          Business account or server is required to create the code.
+        </p>
+      </details>
+
+      <details class="group glass rounded-xl p-5 open:border-cyan-500/30">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-white">
+          <span><i class="fa-solid fa-circle-question mr-2 text-cyan-400"></i>Do I need WhatsApp Business to use a WhatsApp QR code?</span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition group-open:rotate-180"></i>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          No. A wa.me click-to-chat link works with any ordinary WhatsApp account, personal or Business. WhatsApp Business
+          does offer some extra features like greeting messages, away messages, quick replies and a catalog, and it is a
+          good idea for a shop or service business. But the QR code itself simply opens a normal chat. If you use WhatsApp
+          Business, the same wa.me link will open the Business profile, and the customer will see your business name,
+          hours and catalog automatically.
+        </p>
+      </details>
+
+      <details class="group glass rounded-xl p-5 open:border-cyan-500/30">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-white">
+          <span><i class="fa-solid fa-circle-question mr-2 text-cyan-400"></i>Can I pre-fill a message in the WhatsApp QR code?</span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition group-open:rotate-180"></i>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          Yes. The generator includes an optional Welcome Message field. Whatever you type there is URL-encoded and
+          appended to the wa.me link as <span class="font-mono text-cyan-300">?text=</span>, so the customer's chat box is
+          pre-filled with that message when the QR is scanned. Good examples are “Hi, I would like to place an order”,
+          “Hi, I saw your shop and I have a question”, or “Hi, I would like to book an appointment”. The message is not
+          sent automatically — the customer can edit it before tapping send, which is exactly what you want.
+        </p>
+      </details>
+
+      <details class="group glass rounded-xl p-5 open:border-cyan-500/30">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-white">
+          <span><i class="fa-solid fa-circle-question mr-2 text-cyan-400"></i>Where should I print or place my WhatsApp QR code?</span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition group-open:rotate-180"></i>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          The downloaded PNG is high resolution (1024 × 1024 pixels with a quiet zone), so it prints cleanly at any size
+          from a 5 cm table tent to an A4 poster. Common placements: a sticker on the shop counter or front door, a table
+          tent in a restaurant, a card in a service business reception, a business card, a product packaging insert, a
+          flyer or poster, a website or email signature, or an exhibition stand banner. Keep the code at least 2 cm wide
+          for reliable scanning, avoid glossy laminate that reflects overhead lights, and test the printed code with both
+          an iPhone and an Android phone before you print a large batch.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+  <div class="glass overflow-hidden rounded-2xl p-8 text-center sm:p-12">
+    <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500/15 ring-1 ring-cyan-500/40">
+      <i class="fa-brands fa-whatsapp text-xl text-cyan-400"></i>
+    </span>
+    <h2 class="mt-5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">One scan. One tap. Chat started.</h2>
+    <p class="mx-auto mt-3 max-w-2xl text-[15px] leading-relaxed text-slate-400">
+      Create a WhatsApp click-to-chat QR code for your shop, restaurant, service business or creator page in seconds.
+      Everything runs in your browser — no upload, no sign-up, no watermark.
+    </p>
+    <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <a href="#generator" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-500 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:bg-cyan-400 sm:w-auto">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Open the Generator
+      </a>
+      <a href="#guide" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-slate-200 transition hover:border-cyan-500/50 sm:w-auto">
+        <i class="fa-solid fa-book-open text-cyan-400"></i> Read the Guide
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="border-t border-white/10 bg-slate-950">
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+      <div>
+        <a href="index.html" class="flex items-center gap-2.5">
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-500/15 ring-1 ring-cyan-500/40">
+            <i class="fa-solid fa-qrcode text-cyan-400"></i>
+          </span>
+          <span class="text-base font-extrabold tracking-tight text-white">Free QR <span class="text-cyan-400">Generator</span></span>
+        </a>
+        <p class="mt-3 max-w-md text-sm leading-relaxed text-slate-500">
+          Client-side QR tools that keep your data on your device. Create WhatsApp click-to-chat QR codes for shops,
+          restaurants, service businesses and creators without uploading your phone number or message anywhere.
+        </p>
+      </div>
+
+      <nav class="grid grid-cols-2 gap-x-10 gap-y-2 text-sm" aria-label="Footer navigation">
+        <a href="index.html" class="text-slate-400 transition hover:text-cyan-400">Home</a>
+        <a href="wifi-qr.html" class="text-slate-400 transition hover:text-cyan-400">WiFi QR Generator</a>
+        <a href="whatsapp-qr.html" class="text-cyan-400 transition hover:text-cyan-300">WhatsApp QR Generator</a>
+        <a href="bulk-qr.html" class="text-slate-400 transition hover:text-cyan-400">Bulk QR</a>
+        <a href="about.html" class="text-slate-400 transition hover:text-cyan-400">About</a>
+        <a href="privacy.html" class="text-slate-400 transition hover:text-cyan-400">Privacy</a>
+        <a href="contact.html" class="text-slate-400 transition hover:text-cyan-400">Contact</a>
+      </nav>
+    </div>
+
+    <div class="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row">
+      <p>&copy; <span id="year">2025</span> Free QR Generator. All rights reserved.</p>
+      <p class="text-center sm:text-right">
+        <i class="fa-solid fa-lock mr-1 text-cyan-500"></i> No tracking · No uploads · Runs entirely in your browser
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- QRCode.js CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Mobile menu ---------- */
+  var menuBtn = document.getElementById('mobileMenuBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener('click', function () {
+      var open = mobileMenu.classList.toggle('hidden') === false;
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  /* ---------- Year ---------- */
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- WhatsApp QR generator ---------- */
+  var ccEl      = document.getElementById('countryCode');
+  var phoneEl   = document.getElementById('phoneNumber');
+  var msgEl     = document.getElementById('message');
+  var fgEl      = document.getElementById('fgColor');
+  var bgEl      = document.getElementById('bgColor');
+  var qrBox     = document.getElementById('qrBox');
+  var qrEmpty   = document.getElementById('qrEmpty');
+  var dlBtn     = document.getElementById('downloadBtn');
+  var linkEl    = document.getElementById('waLink');
+  var copyBtn   = document.getElementById('copyLinkBtn');
+
+  if (!phoneEl || !qrBox) return;
+
+  var PLACEHOLDER = 'https://wa.me/919876543210?text=Hello%20there';
+
+  function getDigits() {
+    var cc = (ccEl.value || '').replace(/\D/g, '');
+    var ph = (phoneEl.value || '').replace(/\D/g, '');
+    if (cc && ph.charAt(0) === '0') {
+      ph = ph.replace(/^0+/, '');
+    }
+    return cc + ph;
+  }
+
+  function buildLink() {
+    var cc = (ccEl.value || '').replace(/\D/g, '');
+    var ph = (phoneEl.value || '').replace(/\D/g, '');
+    if (cc && ph.charAt(0) === '0') {
+      ph = ph.replace(/^0+/, '');
+    }
+    /* Require a real local number so a lone country code doesn't generate a QR */
+    if (!ph || ph.length < 5) return '';
+
+    var digits = cc + ph;
+    var link = 'https://wa.me/' + digits;
+    var msg = (msgEl.value || '').trim();
+    if (msg) {
+      link += '?text=' + encodeURIComponent(msg);
+    }
+    return link;
+  }
+
+  function setDownloadEnabled(enabled) {
+    dlBtn.disabled = !enabled;
+    if (enabled) {
+      dlBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+    } else {
+      dlBtn.classList.add('opacity-50', 'cursor-not-allowed');
+    }
+  }
+
+  function showEmptyState() {
+    qrBox.innerHTML = '';
+    qrBox.classList.add('hidden');
+    qrEmpty.classList.remove('hidden');
+    setDownloadEnabled(false);
+    linkEl.textContent = PLACEHOLDER;
+  }
+
+  function renderQR() {
+    var link = buildLink();
+
+    if (!link) {
+      showEmptyState();
+      return;
+    }
+
+    linkEl.textContent = link;
+
+    var fg = fgEl.value;
+    var bg = bgEl.value;
+
+    /* Clear previous QR */
+    qrBox.innerHTML = '';
+    qrBox.style.background = bg;
+
+    try {
+      /* eslint-disable no-new */
+      new QRCode(qrBox, {
+        text: link,
+        width: 1024,
+        height: 1024,
+        colorDark: fg,
+        colorLight: bg,
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    } catch (err) {
+      try {
+        new QRCode(qrBox, {
+          text: link,
+          width: 512,
+          height: 512,
           colorDark: fg,
           colorLight: bg,
-          correctLevel: QRCode.CorrectLevel.H
+          correctLevel: QRCode.CorrectLevel.L
         });
-
-        const qrElement = tempDiv.querySelector('canvas') || tempDiv.querySelector('img');
-        if (!qrElement) {
-          alert('Could not generate high-res QR. Please try again.');
-          document.body.removeChild(tempDiv);
-          return;
-        }
-
-        let dataURL;
-        if (qrElement.tagName === 'CANVAS') {
-          dataURL = qrElement.toDataURL('image/png');
-        } else {
-          const canvas = document.createElement('canvas');
-          canvas.width = 1024;
-          canvas.height = 1024;
-          const ctx = canvas.getContext('2d');
-          ctx.fillStyle = bg;
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-          ctx.drawImage(qrElement, 0, 0, 1024, 1024);
-          dataURL = canvas.toDataURL('image/png');
-        }
-
-        const phone = sanitizePhone(phoneInput.value) || 'chat';
-        const link = document.createElement('a');
-        link.download = `whatsapp-qr-${phone}.png`;
-        link.href = dataURL;
-        link.click();
-
-        document.body.removeChild(tempDiv);
+      } catch (err2) {
+        showEmptyState();
+        return;
       }
+    }
 
-      // Live updates
-      const inputs = [phoneInput, messageInput, fgColorInput, bgColorInput];
-      inputs.forEach(input => {
-        input.addEventListener('input', generateQR);
-        input.addEventListener('change', generateQR);
-      });
+    /* qrcodejs renders both a canvas and an img. Force the canvas visible so
+       the preview is crisp and the download uses the full-resolution canvas. */
+    var cv = qrBox.querySelector('canvas');
+    var im = qrBox.querySelector('img');
+    if (cv) {
+      cv.style.display = 'block';
+      cv.style.maxWidth = '100%';
+      cv.style.height = 'auto';
+    }
+    if (im) {
+      im.style.display = 'none';
+    }
 
-      downloadBtn.addEventListener('click', downloadHighResPNG);
+    qrBox.classList.remove('hidden');
+    qrEmpty.classList.add('hidden');
+    setDownloadEnabled(true);
+  }
 
-      // Initial generation
-      generateQR();
-    })();
-  </script>
+  /* Debounce input so we don't redraw on every keystroke */
+  var debounceTimer = null;
+  function debouncedRender() {
+    if (debounceTimer) clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(renderQR, 120);
+  }
+
+  ccEl.addEventListener('input', debouncedRender);
+  phoneEl.addEventListener('input', debouncedRender);
+  msgEl.addEventListener('input', debouncedRender);
+  fgEl.addEventListener('input', debouncedRender);
+  bgEl.addEventListener('input', debouncedRender);
+
+  /* Copy wa.me link */
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var link = buildLink();
+      if (!link) return;
+
+      var done = function () {
+        var original = copyBtn.innerHTML;
+        copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
+        setTimeout(function () { copyBtn.innerHTML = original; }, 1600);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(done).catch(function () {
+          fallbackCopy(link);
+          done();
+        });
+      } else {
+        fallbackCopy(link);
+        done();
+      }
+    });
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'absolute';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  /* Download high-res PNG with quiet zone */
+  dlBtn.addEventListener('click', function () {
+    var digits = getDigits();
+    if (!digits) return;
+
+    var canvas = qrBox.querySelector('canvas');
+    var bg = bgEl.value;
+
+    if (!canvas) {
+      /* Fallback to img src if canvas is missing */
+      var img = qrBox.querySelector('img');
+      if (img && img.src) {
+        var a = document.createElement('a');
+        a.href = img.src;
+        a.download = 'whatsapp-qr.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+      return;
+    }
+
+    var pad = 80; /* quiet zone in px */
+    var out = document.createElement('canvas');
+    out.width = canvas.width + pad * 2;
+    out.height = canvas.height + pad * 2;
+
+    var ctx = out.getContext('2d');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, out.width, out.height);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(canvas, pad, pad);
+
+    var safeName = digits.replace(/[^0-9]+/g, '').slice(0, 24) || 'number';
+    var link = document.createElement('a');
+    link.download = 'whatsapp-qr-' + safeName + '.png';
+    link.href = out.toDataURL('image/png');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  });
+
+  /* Initial state */
+  renderQR();
+})();
+</script>
 </body>
 </html>
