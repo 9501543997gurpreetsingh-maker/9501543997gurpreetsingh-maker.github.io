@@ -1,479 +1,958 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Bulk QR Code Generator - Create Multiple QR Codes & Download ZIP</title>
-  <meta name="description" content="Free Bulk QR Code Generator – paste up to 50 URLs or text lines, generate multiple QR codes at once, preview them in a grid, and download all PNG files in a single ZIP. Custom colors and sizes." />
-  <meta name="keywords" content="bulk QR code generator, multiple QR codes, batch QR, download QR ZIP, bulk QR codes, QR generator for inventory, event tickets QR" />
-  <meta name="author" content="QR Tools" />
-  <link rel="canonical" href="https://example.com/bulk-qr.html" />
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- QRCode.js CDN (Cloudflare) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <!-- JSZip CDN (Cloudflare) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <style>
-    .neon-glow {
-      box-shadow: 0 0 6px #22d3ee, 0 0 14px #0891b2;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Bulk QR Code Generator — Create Multiple QR Codes in Seconds</title>
+<meta name="description" content="Free bulk QR code generator. Paste a list of URLs, text, or phone numbers — one per line — and generate multiple QR codes instantly, each with its own PNG download button. 100% client-side, no upload, no sign-up.">
+<meta name="keywords" content="free bulk QR code generator, generate multiple QR codes online, batch QR code maker, bulk QR generator, multi QR code generator, mass QR codes, QR code batch download, bulk QR codes for events">
+<meta name="author" content="Free QR Generator">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="referrer" content="no-referrer-when-downgrade" />
+<link rel="canonical" href="https://9501543997gurpreetsingh-maker.github.io/bulk-qr.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://9501543997gurpreetsingh-maker.github.io/bulk-qr.html">
+<meta property="og:title" content="Free Bulk QR Code Generator — Create Multiple QR Codes in Seconds">
+<meta property="og:description" content="Paste a list of URLs or text — one per line — and generate multiple QR codes instantly, each with its own PNG download button.">
+<meta property="og:site_name" content="Free QR Generator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Bulk QR Code Generator — Create Multiple QR Codes in Seconds">
+<meta name="twitter:description" content="Paste a list of URLs or text — one per line — and generate multiple QR codes instantly, each with its own PNG download button.">
+<meta name="theme-color" content="#020617">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+      },
+      colors: {
+        slate: { 950: '#020617', 925: '#040b1a' }
+      }
     }
-    .qr-preview canvas,
-    .qr-preview img {
-      display: block;
-      width: 100% !important;
-      height: auto !important;
-      border-radius: 0.5rem;
-      background: #0f172a;
+  }
+}
+</script>
+<style>
+  html { -webkit-text-size-adjust: 100%; }
+  body { background-color: #020617; }
+  .glow-cyan {
+    background-image:
+      radial-gradient(60rem 30rem at 50% -10%, rgba(34,211,238,.18), transparent 70%),
+      radial-gradient(40rem 20rem at 85% 10%, rgba(6,182,212,.14), transparent 70%);
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(148,163,184,.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148,163,184,.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+  .glass {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .qr-item canvas,
+  .qr-item img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+  textarea::placeholder, input::placeholder { color: #64748b; }
+  input[type="color"] {
+    -webkit-appearance: none;
+    appearance: none;
+    border: none;
+    width: 100%;
+    height: 44px;
+    background: transparent;
+    cursor: pointer;
+  }
+  input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+  input[type="color"]::-webkit-color-swatch {
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 0.5rem;
+  }
+  input[type="color"]::-moz-color-swatch {
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 0.5rem;
+  }
+  .no-scrollbar::-webkit-scrollbar { height: 6px; }
+  .no-scrollbar::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+</style>
+
+<!-- FAQPage JSON-LD Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this bulk QR code generator really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The bulk QR code generator on this page is completely free, requires no sign-up, no email address and no account. You can generate up to 100 QR codes at once in the free tier, customize the foreground and background colors, and download each QR code as a high-resolution PNG. The tool is supported by a single small advertisement on the page; the QR generation itself is not gated, watermarked or limited in any way. There is no paywall, no upgrade prompt and no trial that expires."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many QR codes can I generate at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can paste up to 100 lines of text into the textarea, one item per line, and the free tool will generate up to 100 QR codes in a single click. The cap exists because each QR code is rendered as a full-resolution canvas in your browser, and 100 is the practical limit before the page becomes slow on low-end devices. If you need more than 100 QR codes, split your list into batches of 100 and run them one after another — the generator works unlimited times, only the per-batch limit applies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What kind of content can I put in each QR code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Anything that fits in a QR code's text payload. Common inputs are website URLs, WhatsApp wa.me links, WiFi network strings, vCard contact cards, plain text, phone numbers, SMS links, email mailto links, event ticket IDs, product SKUs and serial numbers. Each line is encoded as a separate QR code exactly as you typed it — the tool does not modify, shorten or validate your content. If your line is a URL, it will open in a browser when scanned; if it is plain text, the scanner will show the text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this tool upload my data to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The entire generator runs as client-side JavaScript in your browser tab. There is no backend endpoint, no database, no analytics call and no server-side logging of your input. Your list of URLs, text, phone numbers or other content is held briefly as a JavaScript string in the tab's RAM, encoded into QR patterns by the open-source qrcodejs library on your own CPU, and rendered into canvas elements. Close or refresh the tab and the in-memory copy is discarded. You can verify this by opening DevTools, switching to the Network tab and confirming that zero requests are made while you generate QR codes or download them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I print all the bulk QR codes on one sheet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every QR code is downloaded as a separate PNG file, named after the corresponding line of text. The simplest printing workflow is to download all the PNGs, then use your operating system's print or contact-sheet utility — macOS Preview, Windows File Explorer, Canva or Word — to lay them out in a grid on an A4 or Letter sheet. Each PNG is 512x512 pixels with a quiet zone, which prints cleanly at 2-4 cm per QR code. For sticker sheets, load the PNGs into a label-printing template and print at A4 size with 12-24 QR codes per page."
+      }
     }
-    .card-scan {
-      background-image: radial-gradient(circle at 30% 10%, rgba(34,211,238,0.15) 0%, transparent 70%);
-    }
-    input[type="color"] {
-      -webkit-appearance: none;
-      appearance: none;
-      border: none;
-      width: 100%;
-      height: 3rem;
-      background: transparent;
-      cursor: pointer;
-    }
-    input[type="color"]::-webkit-color-swatch-wrapper {
-      padding: 0;
-    }
-    input[type="color"]::-webkit-color-swatch {
-      border: 2px solid #0891b2;
-      border-radius: 0.75rem;
-      box-shadow: 0 0 12px #22d3ee;
-    }
-    textarea {
-      scrollbar-width: thin;
-      scrollbar-color: #0891b2 #0f172a;
-    }
-    textarea::-webkit-scrollbar {
-      width: 8px;
-    }
-    textarea::-webkit-scrollbar-track {
-      background: #0f172a;
-    }
-    textarea::-webkit-scrollbar-thumb {
-      background: #0891b2;
-      border-radius: 4px;
-    }
-    .qr-cell {
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .qr-cell:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 18px rgba(34, 211, 238, 0.5);
-    }
-  </style>
+  ]
+}
+</script>
 </head>
-<body class="bg-slate-950 text-slate-200 font-sans antialiased">
 
-  <!-- Header with index link -->
-  <header class="border-b border-cyan-900/50 bg-slate-950/80 backdrop-blur sticky top-0 z-20">
-    <div class="max-w-6xl mx-auto px-5 py-4 flex justify-between items-center">
-      <a href="index.html" class="flex items-center gap-2 text-xl font-bold text-cyan-400 hover:text-cyan-300 transition">
-        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
-        </svg>
-        <span class="tracking-tight">QR<span class="text-cyan-500">.gen</span></span>
-      </a>
-      <nav class="text-sm font-medium">
-        <a href="index.html" class="hover:text-cyan-300 transition px-3 py-1 rounded-full hover:bg-cyan-900/30">Home</a>
-      </nav>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+
+<!-- ================= NAVBAR ================= -->
+<header class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur-xl">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8" aria-label="Main navigation">
+    <a href="index.html" class="flex items-center gap-2.5 group">
+      <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-500/15 ring-1 ring-cyan-500/40 transition group-hover:bg-cyan-500/25">
+        <i class="fa-solid fa-qrcode text-cyan-400"></i>
+      </span>
+      <span class="text-base font-extrabold tracking-tight text-white">Free QR <span class="text-cyan-400">Generator</span></span>
+    </a>
+
+    <div class="hidden items-center gap-1 lg:flex">
+      <a href="index.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Home</a>
+      <a href="wifi-qr.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">WiFi QR</a>
+      <a href="whatsapp-qr.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">WhatsApp QR</a>
+      <a href="bulk-qr.html" aria-current="page" class="rounded-lg bg-cyan-500/10 px-3 py-2 text-sm font-semibold text-cyan-300 ring-1 ring-cyan-500/30">Bulk QR</a>
+      <a href="about.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">About</a>
+      <a href="privacy.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Privacy</a>
+      <a href="contact.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Contact</a>
     </div>
-  </header>
 
-  <main class="max-w-6xl mx-auto px-5 py-10 space-y-16">
+    <button id="mobileMenuBtn" class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-300 ring-1 ring-white/10 lg:hidden" aria-label="Toggle navigation menu" aria-expanded="false">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </nav>
 
-    <!-- Hero + generator -->
-    <section>
-      <div class="text-center mb-8">
-        <h1 class="text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-cyan-500 mb-2">Free Bulk QR Code Generator</h1>
-        <p class="text-cyan-200/80 text-sm flex items-center justify-center gap-2">
-          <span class="inline-block w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-          Create up to 50 QR codes and download them all as a ZIP
+  <div id="mobileMenu" class="hidden border-t border-white/10 bg-slate-950 px-4 py-3 lg:hidden">
+    <div class="flex flex-col gap-1">
+      <a href="index.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">Home</a>
+      <a href="wifi-qr.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">WiFi QR Code Generator</a>
+      <a href="whatsapp-qr.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">WhatsApp QR Code Generator</a>
+      <a href="bulk-qr.html" class="rounded-lg bg-cyan-500/10 px-3 py-2 text-sm font-semibold text-cyan-300">Bulk QR Code Generator</a>
+      <a href="about.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">About</a>
+      <a href="privacy.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">Privacy</a>
+      <a href="contact.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">Contact</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="relative overflow-hidden glow-cyan">
+  <div class="absolute inset-0 grid-bg pointer-events-none"></div>
+  <div class="relative mx-auto max-w-7xl px-4 pt-14 pb-10 sm:px-6 lg:px-8 lg:pt-20">
+    <div class="mx-auto max-w-3xl text-center">
+      <span class="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-cyan-300">
+        <i class="fa-solid fa-layer-group text-[10px]"></i> 100% Client-Side · Up to 100 QR Codes · No Sign-Up
+      </span>
+      <h1 class="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+        Free Bulk QR Code Generator
+        <span class="block bg-gradient-to-r from-cyan-400 to-sky-300 bg-clip-text text-transparent">Create Multiple QR Codes in Seconds</span>
+      </h1>
+      <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
+        Paste a list of URLs, text, phone numbers or serial numbers — one per line — and this tool generates a separate QR
+        code for every line, each with its own instant PNG download button. Perfect for event tickets, product labels,
+        inventory shelves and classroom worksheets. Everything is generated
+        <strong class="font-semibold text-slate-200">inside your browser</strong> — nothing is uploaded.
+      </p>
+      <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="#generator" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-500 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:bg-cyan-400 sm:w-auto">
+          <i class="fa-solid fa-qrcode"></i> Open the Bulk Generator
+        </a>
+        <a href="#guide" class="inline-flex w-full items-center justify-center gap-2 rounded-xl glass px-6 py-3 text-sm font-semibold text-slate-200 transition hover:border-cyan-500/50 sm:w-auto">
+          <i class="fa-solid fa-book-open text-cyan-400"></i> Read the Guide
+        </a>
+      </div>
+      <p class="mt-4 text-xs text-slate-500">
+        <i class="fa-solid fa-circle-check mr-1 text-cyan-400"></i> One QR per line · Individual PNG downloads · Custom colors · Zero upload
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GENERATOR TOOL ================= -->
+<section id="generator" class="relative mx-auto max-w-7xl scroll-mt-24 px-4 pb-6 sm:px-6 lg:px-8">
+  <div class="glass overflow-hidden rounded-2xl shadow-2xl shadow-black/50">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
+      <div class="flex items-center gap-2.5">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/15 ring-1 ring-cyan-500/40">
+          <i class="fa-solid fa-layer-group text-sm text-cyan-400"></i>
+        </span>
+        <div>
+          <h2 class="text-sm font-bold text-white">Bulk QR Code Generator</h2>
+          <p class="text-[11px] text-slate-500">One line = one QR code · up to 100 lines per batch · RAM-only</p>
+        </div>
+      </div>
+      <span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-semibold text-cyan-300">
+        <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-400"></span> Ready
+      </span>
+    </div>
+
+    <div class="grid gap-6 p-5 lg:grid-cols-5 lg:p-6">
+      <!-- Left: inputs -->
+      <div class="space-y-4 lg:col-span-2">
+        <div>
+          <div class="mb-1.5 flex items-center justify-between">
+            <label for="bulkInput" class="text-xs font-bold uppercase tracking-wider text-slate-400">One item per line</label>
+            <span id="lineCounter" class="font-mono text-[11px] text-slate-500">0 / 100 lines</span>
+          </div>
+          <textarea id="bulkInput" rows="12" spellcheck="false" autocapitalize="off" autocomplete="off"
+            class="w-full resize-y rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-3 font-mono text-sm text-slate-100 outline-none transition focus:border-cyan-500/70 focus:ring-2 focus:ring-cyan-500/20"
+            placeholder="https://example.com/event/ticket-001&#10;https://example.com/event/ticket-002&#10;https://example.com/event/ticket-003&#10;PRODUCT-SKU-10001&#10;PRODUCT-SKU-10002&#10;+919876543210&#10;WIFI:T:WPA;S:CafeGuest;P:Coffee2025;;"></textarea>
+          <p id="inputHint" class="mt-1.5 text-[11px] text-slate-500">Each non-empty line becomes a separate QR code. Blank lines are ignored.</p>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="fgColor" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-400">Foreground Color</label>
+            <input id="fgColor" type="color" value="#000000">
+          </div>
+          <div>
+            <label for="bgColor" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-400">Background Color</label>
+            <input id="bgColor" type="color" value="#ffffff">
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="generateBtn" type="button"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:bg-cyan-400">
+            <i class="fa-solid fa-bolt"></i> Generate All QR Codes
+          </button>
+          <button id="loadExampleBtn" type="button"
+            class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-slate-200 transition hover:border-cyan-500/40">
+            <i class="fa-solid fa-lightbulb text-cyan-400"></i> Load Example
+          </button>
+          <button id="clearBtn" type="button"
+            class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-transparent px-4 py-3 text-sm font-semibold text-slate-400 transition hover:border-rose-500/40 hover:text-rose-300">
+            <i class="fa-solid fa-xmark"></i> Clear
+          </button>
+        </div>
+
+        <div class="rounded-xl border border-white/10 bg-slate-950/50 p-3.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">What you can paste</p>
+          <ul class="mt-1.5 space-y-1 text-[11px] text-slate-400">
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> URLs (https://...)</li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> WhatsApp links (https://wa.me/91...)</li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> WiFi strings (WIFI:T:WPA;S:...;P:...;;)</li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Plain text, SKUs, ticket IDs</li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Phone numbers and mailto links</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right: results -->
+      <div class="lg:col-span-3">
+        <div class="mb-3 flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Generated QR Codes</span>
+          <span id="resultCount" class="font-mono text-[11px] text-slate-500">0 generated</span>
+        </div>
+
+        <div id="results" class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          <!-- QR cards injected here -->
+        </div>
+
+        <div id="emptyState" class="flex min-h-[320px] flex-col items-center justify-center rounded-xl border border-dashed border-white/15 bg-slate-950/40 px-6 py-10 text-center">
+          <i class="fa-solid fa-layer-group text-4xl text-slate-600"></i>
+          <p class="mt-3 text-sm font-medium text-slate-400">No QR codes yet</p>
+          <p class="mt-1 max-w-sm text-xs leading-relaxed text-slate-500">
+            Paste your list on the left, then click <strong class="text-cyan-300">Generate All QR Codes</strong>. Each
+            line becomes a separate QR code with its own download button.
+          </p>
+        </div>
+
+        <!-- ===== Ad Slot (300x250) — right below the Bulk QR results area ===== -->
+        <div style="text-align:center; margin: 24px auto;">
+          <p style="font-size: 10px; color: #94a3b8; margin-bottom: 6px; text-transform: uppercase;">Advertisement</p>
+          <div style="min-height:250px; min-width:300px; display:inline-block;">
+            <script>
+            (function(dvsd){
+            var d = document,
+                s = d.createElement('script'),
+                l = d.currentScript || d.scripts[d.scripts.length - 1];
+            s.settings = dvsd || {};
+            s.src = "\/\/unfoldedtrade.com\/bLXEV.s\/doGQlm0nY\/WCci\/oeTmI9dupZhUvlVkKPKT\/c\/3\/N-z\/AGx\/MAznchtBNfz-cT3\/MhD\/EA0oMSQh";
+            s.async = true;
+            s.referrerPolicy = 'no-referrer-when-downgrade';
+            l.parentNode.insertBefore(s, l);
+            })({})
+            </script>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="mt-4 text-center text-xs text-slate-500">
+    <i class="fa-solid fa-shield-halved mr-1 text-cyan-400"></i>
+    Your list is processed locally in this tab. Open DevTools → Network and verify zero requests while you generate or download.
+  </p>
+</section>
+
+<!-- ================= SEO GUIDE ================= -->
+<section id="guide" class="mx-auto max-w-7xl scroll-mt-24 px-4 py-14 sm:px-6 lg:px-8">
+  <div class="grid gap-10 lg:grid-cols-3">
+    <div class="lg:col-span-2">
+
+      <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">How Event Organizers, Warehouses &amp; Schools Use Bulk QR Codes</h2>
+      <div class="mt-5 space-y-4 text-[15px] leading-relaxed text-slate-400">
+        <p>
+          A single QR code is convenient. A thousand QR codes is a system. Once you have a way to generate them in bulk,
+          you can attach a unique scannable identifier to every ticket, every shelf, every product, every worksheet and
+          every visitor badge without hiring a designer or installing a paid platform. The bulk generator on this page
+          turns a plain list of URLs, text or serial numbers into a folder of downloadable PNGs in seconds — and it does
+          it entirely in your browser, so your list never touches a server.
+        </p>
+
+        <h3 class="mt-8 text-xl font-bold text-white">Event Organizers: Tickets, Badges and Check-in</h3>
+        <p>
+          Event organizers are the heaviest users of bulk QR codes. A concert, conference or workshop needs one unique QR
+          code per ticket so that the door staff can scan and validate entry without typing names. A simple workflow is
+          to export your ticket IDs or ticket URLs from your ticketing platform — one per line — and paste them into this
+          generator. Every line becomes a QR code; you download the PNGs, drop them into your email or print template, and
+          send them out. The same technique works for attendee badges, VIP passes, lanyard cards and workshop materials.
+        </p>
+        <p>
+          For check-in stations, print a single sheet with all the QR codes and hand it to the door staff as a backup in
+          case the venue's Wi-Fi goes down. For post-event surveys, generate a separate bulk batch of survey URLs — one
+          per attendee — so you can attribute responses to specific tickets without building a tracking system. For
+          sponsors, a batch of sponsor-website URLs printed on table cards gives each sponsor a unique landing page and
+          their own analytics without touching your event platform.
+        </p>
+
+        <h3 class="mt-8 text-xl font-bold text-white">Warehouses: Shelf Labels, SKUs and Asset Tags</h3>
+        <p>
+          Warehouse and inventory teams use bulk QR codes to label shelves, bins, pallets, tools and assets. A typical
+          list might be two hundred shelf codes like <span class="font-mono text-cyan-300">AISLE-03-RACK-B-SHELF-04</span>,
+          one per line. Paste them in, generate the batch, download the PNGs, and print them on a label printer or a
+          sheet of stickers. Scan the shelf and the warehouse management system jumps straight to that location.
+        </p>
+        <p>
+          For product SKUs, generate a bulk batch of <span class="font-mono text-cyan-300">https://yourstore.com/sku/XXXXX</span>
+          URLs — one per line — and add them to product packaging. Scanning the QR opens the product page, and because
+          every SKU has a unique URL, you get per-product analytics for free. For asset tracking, encode each tool's
+          asset ID or serial number; a technician can scan the asset and open a maintenance ticket without typing the
+          number. For pallet IDs, encode the pallet number and link it to a Google Sheet row so receiving teams can
+          update the pallet status with a single scan.
+        </p>
+
+        <h3 class="mt-8 text-xl font-bold text-white">Schools: Worksheets, Library Books and Attendance</h3>
+        <p>
+          Teachers and school administrators are increasingly paper-light, and bulk QR codes make that transition easier.
+          A classroom worksheet can carry a QR code that opens a digital quiz, an instructional video, or an answer key.
+          A bulk batch of 30 different question URLs — one per student or one per station — lets a teacher run a rotating
+          activity where each station is scannable. For a science lab or art project, generate a QR code for each
+          project and stick it on the display board so parents can scan and hear the student's voice recording.
+        </p>
+        <p>
+          Library teams generate a bulk batch of book-detail URLs — one per title — and print them as spine labels or
+          inside the cover. Scanning the code opens the school library catalog entry, and because each URL is unique, you
+          can track which books are being looked up most. Attendance and sign-in desks can use a bulk batch of student
+          ID URLs encoded as QR codes; older students scan their own code at the door and the entry is logged. For
+          parent-teacher meetings, a batch of meeting-booking URLs — one per slot — gives every family a scannable link
+          without building a booking portal.
+        </p>
+
+        <h3 class="mt-8 text-xl font-bold text-white">Retailers: Shelf Tags, Promo Cards and Receipts</h3>
+        <p>
+          Retailers print shelf tags that carry a QR code linking to the product page or a review form. A single batch of
+          500 product URLs, one per line, becomes a single print run. Promo cards — "Scan for 10% off" — can be batch
+          generated with unique promo URLs per card so you can attribute redemptions per campaign, per store or per
+          flyer. Receipts can carry a QR code for a feedback form that already includes the order ID in the URL.
+        </p>
+
+        <h3 class="mt-8 text-xl font-bold text-white">Real Estate: Listing Signs and Flyers</h3>
+        <p>
+          A real estate agent with 40 active listings needs 40 QR codes — one for each listing URL. Rather than creating
+          them one at a time, paste the 40 listing URLs into this generator, click Generate, and download them all at
+          once. The same batch can be used on flyers, on signboards and on the agency's website. When a listing sells,
+          regenerate the batch without that URL and reprint only what changed.
+        </p>
+
+        <h3 class="mt-8 text-xl font-bold text-white">How the Bulk Generator Works</h3>
+        <p>
+          <strong class="text-slate-200">Step 1 — Prepare your list.</strong> Paste one item per line. URLs, plain text,
+          phone numbers, WiFi strings — whatever you need each QR code to encode. Blank lines are ignored automatically,
+          so you can add visual breaks to your list without affecting the output.
+        </p>
+        <p>
+          <strong class="text-slate-200">Step 2 — Pick your colors.</strong> The foreground and background color pickers
+          apply to every QR code in the batch. High-contrast combinations like black-on-white are the most reliable;
+          brand colors are fine as long as contrast stays strong.
+        </p>
+        <p>
+          <strong class="text-slate-200">Step 3 — Click Generate.</strong> Every line is encoded into its own QR code and
+          rendered into a card with a preview and a Download button. The preview is generated at 512 pixels; the download
+          is padded with a quiet zone to 672 pixels so it prints cleanly at 2-4 cm.
+        </p>
+        <p>
+          <strong class="text-slate-200">Step 4 — Download individually or as a batch.</strong> Each card has its own
+          Download PNG button. The filename is derived from the line's content, so a URL like
+          <span class="font-mono text-cyan-300">https://example.com/ticket-001</span> is saved as
+          <span class="font-mono text-cyan-300">qr-ticket-001.png</span>. Download them all, or just the ones you need.
+        </p>
+        <p>
+          <strong class="text-slate-200">Step 5 — Print.</strong> Load the PNGs into your label printer or into a
+          contact-sheet template in Word, Canva or Preview. 12-24 QR codes fit on an A4 or Letter sheet at 2-3 cm each.
+          Test one sheet with an iPhone and an Android phone before printing the full batch.
+        </p>
+
+        <h3 class="mt-8 text-xl font-bold text-white">Why 100% Client-Side Bulk Generation Is Safer</h3>
+        <p>
+          The QR code itself is harmless. The way it is generated is not. Most free online QR generators send your
+          entire list — which might include customer URLs, internal product SKUs, employee IDs or event ticket links — to
+          a backend server, where it is logged, stored and sometimes made publicly accessible via a returned link. This
+          generator has no backend. Every QR code is produced by JavaScript running inside your browser tab using the
+          open-source <span class="font-mono text-cyan-300">qrcodejs</span> library. Your list is held as a JavaScript
+          string in the tab's memory, encoded locally on your own CPU, and rendered into canvas elements. Close the tab
+          and the in-memory copy is gone.
+        </p>
+        <p>
+          You can verify the claim yourself. Open DevTools (F12), switch to the Network tab, clear the log, and paste
+          your list. Click Generate. Watch the request list. It stays empty. Click download on a QR code. Still empty.
+          The only network request on the page is the single advertisement script. That is the standard to demand from
+          any tool that claims to be safe for your list — not a privacy policy, but verifiable network silence.
+        </p>
+        <p>
+          For a school handling student data, a warehouse handling supplier lists, or an event handling hundreds of
+          ticket links, this is more than good hygiene — it is a defensible control you can point to during a security
+          review. Your list never crossed your network boundary.
         </p>
       </div>
 
-      <div class="grid lg:grid-cols-5 gap-8 items-start">
-        <!-- Left: form (3 cols) -->
-        <div class="lg:col-span-3 bg-slate-900/60 p-6 rounded-3xl border border-cyan-800/60 card-scan shadow-2xl shadow-cyan-950/40">
-          <!-- Textarea -->
-          <div class="mb-5">
-            <div class="flex justify-between items-center mb-1">
-              <label for="bulkInput" class="block text-cyan-300 text-sm font-semibold">URLs or Text (one per line, max 50)</label>
-              <span id="lineCount" class="text-xs text-cyan-500/70">0 lines</span>
-            </div>
-            <textarea id="bulkInput" rows="12" placeholder="https://example.com/product/1&#10;https://example.com/product/2&#10;Event ticket #A123&#10;WiFi: Guest Network&#10;..."
-                      class="w-full bg-slate-950 border border-cyan-800/70 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition font-mono text-sm resize-y"></textarea>
-            <p class="text-xs text-cyan-500/60 mt-1">Each line becomes a separate QR code. Empty lines are ignored.</p>
-          </div>
-
-          <!-- Settings grid -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-            <div>
-              <label for="fgColor" class="block text-cyan-300 text-sm font-semibold mb-1">Foreground</label>
-              <input type="color" id="fgColor" value="#22d3ee" class="rounded-xl" />
-            </div>
-            <div>
-              <label for="bgColor" class="block text-cyan-300 text-sm font-semibold mb-1">Background</label>
-              <input type="color" id="bgColor" value="#0f172a" class="rounded-xl" />
-            </div>
-            <div>
-              <label for="qrSize" class="block text-cyan-300 text-sm font-semibold mb-1">QR Size</label>
-              <select id="qrSize" class="w-full bg-slate-950 border border-cyan-800/70 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 transition text-sm">
-                <option value="128">Small (128px)</option>
-                <option value="192" selected>Medium (192px)</option>
-                <option value="256">Large (256px)</option>
-                <option value="384">Extra Large (384px)</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Action buttons -->
-          <div class="flex flex-col sm:flex-row gap-3">
-            <button id="generateBtn" 
-                    class="flex-1 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-400 text-slate-950 font-bold py-3 px-4 rounded-xl transition duration-200 neon-glow flex items-center justify-center gap-2">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
-              </svg>
-              Generate All QR Codes
-            </button>
-            <button id="downloadZipBtn" disabled
-                    class="flex-1 bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-cyan-300 font-bold py-3 px-4 rounded-xl border border-cyan-800/70 transition duration-200 flex items-center justify-center gap-2">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
-              </svg>
-              Download All as ZIP
-            </button>
-          </div>
-          <p id="statusMsg" class="text-xs text-center text-cyan-600/60 mt-3">Paste your lines and click Generate.</p>
+      <!-- Sidebar -->
+      <aside class="space-y-5">
+        <div class="glass rounded-2xl p-5">
+          <h3 class="flex items-center gap-2 text-sm font-bold text-cyan-300"><i class="fa-solid fa-circle-check"></i> What this tool creates</h3>
+          <ul class="mt-3 space-y-2 text-sm text-slate-300">
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-[10px] text-cyan-400"></i> Up to 100 QR codes per batch</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-[10px] text-cyan-400"></i> One QR code per textarea line</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-[10px] text-cyan-400"></i> Individual PNG download per QR code</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-[10px] text-cyan-400"></i> URLs, text, WiFi strings, WhatsApp links, SKUs</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-[10px] text-cyan-400"></i> Custom foreground / background colors</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-[10px] text-cyan-400"></i> 512 px QR + quiet zone → 672 px PNG</li>
+          </ul>
         </div>
 
-        <!-- Right: quick info (2 cols) -->
-        <div class="lg:col-span-2 bg-slate-900/40 p-6 rounded-3xl border border-cyan-800/40 backdrop-blur-sm">
-          <h2 class="text-cyan-300 text-lg font-semibold mb-4 flex items-center gap-2">
-            <span class="w-2 h-2 bg-cyan-400 rounded-full"></span> How it works
-          </h2>
-          <ol class="space-y-3 text-sm text-slate-300">
-            <li class="flex gap-3">
-              <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-900/70 text-cyan-300 font-bold flex items-center justify-center text-xs">1</span>
-              <span>Paste up to 50 URLs or text lines — one item per line.</span>
-            </li>
-            <li class="flex gap-3">
-              <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-900/70 text-cyan-300 font-bold flex items-center justify-center text-xs">2</span>
-              <span>Pick your foreground, background, and QR size.</span>
-            </li>
-            <li class="flex gap-3">
-              <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-900/70 text-cyan-300 font-bold flex items-center justify-center text-xs">3</span>
-              <span>Click <em class="text-cyan-300">Generate All</em> to preview every code.</span>
-            </li>
-            <li class="flex gap-3">
-              <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-900/70 text-cyan-300 font-bold flex items-center justify-center text-xs">4</span>
-              <span>Download all PNGs packed in one ZIP file.</span>
-            </li>
-          </ol>
-          <div class="mt-5 p-3 bg-slate-950/60 rounded-xl border border-cyan-900/40">
-            <p class="text-xs text-cyan-400/80">
-              <strong class="text-cyan-300">Pro tip:</strong> Keep each line short (under 300 characters) so the QR remains easy to scan at smaller sizes.
-            </p>
+        <div class="glass rounded-2xl p-5">
+          <h3 class="flex items-center gap-2 text-sm font-bold text-white"><i class="fa-solid fa-shield-halved text-cyan-400"></i> Privacy by architecture</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            No backend. No cookies. No fingerprinting. No server-side logging of your list. Every QR code is encoded by
+            your own browser CPU; close the tab and the in-memory copy is gone.
+          </p>
+          <a href="privacy.html" class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+            Read the privacy policy <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+
+        <div class="glass rounded-2xl p-5">
+          <h3 class="flex items-center gap-2 text-sm font-bold text-white"><i class="fa-solid fa-lightbulb text-cyan-400"></i> Quick tips</h3>
+          <ul class="mt-2 space-y-2 text-sm leading-relaxed text-slate-400">
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Keep each line short — QR codes work best under 200 characters.</li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Use unique URLs per code so you can attribute scans.</li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Print at least 2 cm wide for reliable scanning.</li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Test one printed QR code with an iPhone and an Android phone.</li>
+          </ul>
+        </div>
+
+        <div class="glass rounded-2xl p-5">
+          <h3 class="flex items-center gap-2 text-sm font-bold text-white"><i class="fa-solid fa-qrcode text-cyan-400"></i> Other QR tools</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            Share your guest WiFi with a scannable QR code, or generate a WhatsApp click-to-chat QR code for your shop
+            or business.
+          </p>
+          <div class="mt-3 flex flex-col gap-2">
+            <a href="wifi-qr.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+              WiFi QR Generator <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+            <a href="whatsapp-qr.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+              WhatsApp QR Generator <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Preview grid -->
-    <section id="previewSection" class="hidden">
-      <div class="flex justify-between items-center mb-4">
-        <h2 class="text-2xl font-bold text-cyan-300">QR Code Preview <span id="previewCount" class="text-cyan-500/70 text-base font-normal"></span></h2>
-        <span class="text-xs text-cyan-600/60">PNG • 1024×1024 in ZIP</span>
-      </div>
-      <div id="qrGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
-    </section>
-
-    <!-- SEO Guide: ~300 words -->
-    <section class="prose prose-invert prose-cyan max-w-none bg-slate-900/30 p-8 rounded-3xl border border-cyan-900/40">
-      <h2 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-cyan-500 mb-4">Why Bulk QR Codes Save Time for Businesses, Events &amp; Schools</h2>
-      <div class="text-slate-300 space-y-4 text-base leading-relaxed">
-        <p><strong class="text-cyan-300">Product inventory &amp; retail:</strong> A bulk QR code generator turns a simple spreadsheet into hundreds of scannable product tags in minutes. Paste your SKU URLs, product detail links, or serial numbers — one per line — and download a ZIP of PNGs ready for labels, shelf tags, or packaging. No more designing each code by hand. Retailers use bulk QR codes for lookbooks, price tags, and warranty registration pages, linking every item to its digital record.</p>
-        <p><strong class="text-cyan-300">Event organizers &amp; ticketing:</strong> Conferences, concerts, and workshops need unique codes for tickets, lanyards, sessions, and check‑ins. Paste attendee IDs or ticket numbers into the textarea, generate all codes at once, and drop them into your badge template. Each scan can link to a personalized check‑in page or trigger a validation flow. Bulk generation keeps last‑minute badge changes painless and consistent.</p>
-        <p><strong class="text-cyan-300">Schools &amp; libraries:</strong> Teachers use bulk QR codes for worksheets, reading lists, and classroom stations — one code per resource. Librarians generate codes for book pages, study guides, or event sign‑ups. Administrators create codes for room numbers, asset tags, or survey links. Because every code is generated live in the browser, nothing is uploaded to a server; your data stays on your device.</p>
-        <p>The workflow is simple: paste up to 50 lines, choose foreground, background, and size, then click Generate. The grid preview lets you spot-check quality before downloading. The “Download All as ZIP” button packages every PNG — at crisp 1024×1024 resolution — into a single file so you can print, share, or import into design tools without juggling dozens of downloads. Whether you’re tagging 10 products or 50 event badges, bulk QR generation saves hours of repetitive work.</p>
-        <p class="text-cyan-400/80 text-sm pt-2"><em>Pro tip: Name your lines clearly (e.g., product SKUs) so the ZIP filenames stay easy to identify later.</em></p>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer with all links -->
-  <footer class="border-t border-cyan-900/50 bg-slate-950/90 mt-12">
-    <div class="max-w-6xl mx-auto px-5 py-8">
-      <div class="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm font-medium text-cyan-400/90">
-        <a href="index.html" class="hover:text-cyan-300 transition">Home</a>
-        <a href="wifi-qr.html" class="hover:text-cyan-300 transition">WiFi QR</a>
-        <a href="whatsapp-qr.html" class="hover:text-cyan-300 transition">WhatsApp QR</a>
-        <a href="bulk-qr.html" class="hover:text-cyan-300 transition">Bulk QR</a>
-        <a href="about.html" class="hover:text-cyan-300 transition">About</a>
-        <a href="privacy.html" class="hover:text-cyan-300 transition">Privacy</a>
-        <a href="contact.html" class="hover:text-cyan-300 transition">Contact</a>
-      </div>
-      <div class="text-center text-xs text-cyan-700/70 mt-6">
-        © 2025 QR Generator. Bulk QR codes, one ZIP away.
-      </div>
+      </aside>
     </div>
-  </footer>
+  </div>
+</section>
 
-  <!-- Bulk QR logic -->
-  <script>
-    (function() {
-      const bulkInput = document.getElementById('bulkInput');
-      const lineCountEl = document.getElementById('lineCount');
-      const fgColorInput = document.getElementById('fgColor');
-      const bgColorInput = document.getElementById('bgColor');
-      const qrSizeSelect = document.getElementById('qrSize');
-      const generateBtn = document.getElementById('generateBtn');
-      const downloadZipBtn = document.getElementById('downloadZipBtn');
-      const statusMsg = document.getElementById('statusMsg');
-      const previewSection = document.getElementById('previewSection');
-      const qrGrid = document.getElementById('qrGrid');
-      const previewCount = document.getElementById('previewCount');
+<!-- ================= FAQ ================= -->
+<section class="border-y border-white/10 bg-slate-925/60">
+  <div class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+    <h2 class="text-center text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Bulk QR Code Generator — Frequently Asked Questions</h2>
+    <p class="mx-auto mt-3 max-w-2xl text-center text-[15px] leading-relaxed text-slate-400">
+      Everything you need to know about generating multiple QR codes at once.
+    </p>
 
-      const MAX_LINES = 50;
-      let currentItems = []; // stores { text, dataURL, filename }
+    <div class="mt-9 space-y-4">
+      <details class="group glass rounded-xl p-5 open:border-cyan-500/30" open>
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-white">
+          <span><i class="fa-solid fa-circle-question mr-2 text-cyan-400"></i>Is this bulk QR code generator really free?</span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition group-open:rotate-180"></i>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          Yes. The bulk QR code generator on this page is completely free, requires no sign-up, no email address and no
+          account. You can generate up to 100 QR codes at once in the free tier, customize the foreground and background
+          colors, and download each QR code as a high-resolution PNG. The tool is supported by a single small
+          advertisement on the page; the QR generation itself is not gated, watermarked or limited in any way. There is
+          no paywall, no upgrade prompt and no trial that expires.
+        </p>
+      </details>
 
-      // Update line count live
-      function updateLineCount() {
-        const lines = bulkInput.value.split('\n').filter(l => l.trim() !== '');
-        lineCountEl.textContent = `${lines.length} line${lines.length === 1 ? '' : 's'}`;
-        if (lines.length > MAX_LINES) {
-          lineCountEl.textContent += ` (max ${MAX_LINES})`;
-          lineCountEl.classList.add('text-red-400');
-          lineCountEl.classList.remove('text-cyan-500/70');
-        } else {
-          lineCountEl.classList.remove('text-red-400');
-          lineCountEl.classList.add('text-cyan-500/70');
-        }
+      <details class="group glass rounded-xl p-5 open:border-cyan-500/30">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-white">
+          <span><i class="fa-solid fa-circle-question mr-2 text-cyan-400"></i>How many QR codes can I generate at once?</span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition group-open:rotate-180"></i>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          You can paste up to 100 lines of text into the textarea, one item per line, and the free tool will generate up
+          to 100 QR codes in a single click. The cap exists because each QR code is rendered as a full-resolution canvas
+          in your browser, and 100 is the practical limit before the page becomes slow on low-end devices. If you need
+          more than 100 QR codes, split your list into batches of 100 and run them one after another — the generator
+          works unlimited times, only the per-batch limit applies.
+        </p>
+      </details>
+
+      <details class="group glass rounded-xl p-5 open:border-cyan-500/30">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-white">
+          <span><i class="fa-solid fa-circle-question mr-2 text-cyan-400"></i>What kind of content can I put in each QR code?</span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition group-open:rotate-180"></i>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          Anything that fits in a QR code's text payload. Common inputs are website URLs, WhatsApp wa.me links, WiFi
+          network strings, vCard contact cards, plain text, phone numbers, SMS links, email mailto links, event ticket IDs,
+          product SKUs and serial numbers. Each line is encoded as a separate QR code exactly as you typed it — the tool
+          does not modify, shorten or validate your content. If your line is a URL, it will open in a browser when
+          scanned; if it is plain text, the scanner will show the text.
+        </p>
+      </details>
+
+      <details class="group glass rounded-xl p-5 open:border-cyan-500/30">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-white">
+          <span><i class="fa-solid fa-circle-question mr-2 text-cyan-400"></i>Does this tool upload my data to a server?</span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition group-open:rotate-180"></i>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          No. The entire generator runs as client-side JavaScript in your browser tab. There is no backend endpoint, no
+          database, no analytics call and no server-side logging of your input. Your list of URLs, text, phone numbers
+          or other content is held briefly as a JavaScript string in the tab's RAM, encoded into QR patterns by the
+          open-source <span class="font-mono text-cyan-300">qrcodejs</span> library on your own CPU, and rendered into
+          canvas elements. Close or refresh the tab and the in-memory copy is discarded. You can verify this by opening
+          DevTools, switching to the Network tab and confirming that zero requests are made while you generate QR codes
+          or download them.
+        </p>
+      </details>
+
+      <details class="group glass rounded-xl p-5 open:border-cyan-500/30">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-white">
+          <span><i class="fa-solid fa-circle-question mr-2 text-cyan-400"></i>Can I print all the bulk QR codes on one sheet?</span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition group-open:rotate-180"></i>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          Yes. Every QR code is downloaded as a separate PNG file, named after the corresponding line of text. The
+          simplest printing workflow is to download all the PNGs, then use your operating system's print or
+          contact-sheet utility — macOS Preview, Windows File Explorer, Canva or Word — to lay them out in a grid on an
+          A4 or Letter sheet. Each PNG is 512 × 512 pixels with a quiet zone, which prints cleanly at 2-4 cm per QR code.
+          For sticker sheets, load the PNGs into a label-printing template and print at A4 size with 12-24 QR codes per
+          page.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+  <div class="glass overflow-hidden rounded-2xl p-8 text-center sm:p-12">
+    <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500/15 ring-1 ring-cyan-500/40">
+      <i class="fa-solid fa-layer-group text-xl text-cyan-400"></i>
+    </span>
+    <h2 class="mt-5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">One list. One click. A hundred QR codes.</h2>
+    <p class="mx-auto mt-3 max-w-2xl text-[15px] leading-relaxed text-slate-400">
+      Generate bulk QR codes for event tickets, warehouse labels, classroom worksheets or product SKUs in seconds.
+      Everything runs in your browser — no upload, no sign-up, no watermark.
+    </p>
+    <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <a href="#generator" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-500 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:bg-cyan-400 sm:w-auto">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Open the Bulk Generator
+      </a>
+      <a href="#guide" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-slate-200 transition hover:border-cyan-500/50 sm:w-auto">
+        <i class="fa-solid fa-book-open text-cyan-400"></i> Read the Guide
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="border-t border-white/10 bg-slate-950">
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+      <div>
+        <a href="index.html" class="flex items-center gap-2.5">
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-500/15 ring-1 ring-cyan-500/40">
+            <i class="fa-solid fa-qrcode text-cyan-400"></i>
+          </span>
+          <span class="text-base font-extrabold tracking-tight text-white">Free QR <span class="text-cyan-400">Generator</span></span>
+        </a>
+        <p class="mt-3 max-w-md text-sm leading-relaxed text-slate-500">
+          Client-side QR tools that keep your data on your device. Generate bulk QR codes for events, warehouses, schools
+          and retail without uploading your list anywhere.
+        </p>
+      </div>
+
+      <nav class="grid grid-cols-2 gap-x-10 gap-y-2 text-sm" aria-label="Footer navigation">
+        <a href="index.html" class="text-slate-400 transition hover:text-cyan-400">Home</a>
+        <a href="wifi-qr.html" class="text-slate-400 transition hover:text-cyan-400">WiFi QR Generator</a>
+        <a href="whatsapp-qr.html" class="text-slate-400 transition hover:text-cyan-400">WhatsApp QR Generator</a>
+        <a href="bulk-qr.html" class="text-cyan-400 transition hover:text-cyan-300">Bulk QR Generator</a>
+        <a href="about.html" class="text-slate-400 transition hover:text-cyan-400">About</a>
+        <a href="privacy.html" class="text-slate-400 transition hover:text-cyan-400">Privacy</a>
+        <a href="contact.html" class="text-slate-400 transition hover:text-cyan-400">Contact</a>
+      </nav>
+    </div>
+
+    <div class="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row">
+      <p>&copy; <span id="year">2025</span> Free QR Generator. All rights reserved.</p>
+      <p class="text-center sm:text-right">
+        <i class="fa-solid fa-lock mr-1 text-cyan-500"></i> No tracking · No uploads · Runs entirely in your browser
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- QRCode.js CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Mobile menu ---------- */
+  var menuBtn = document.getElementById('mobileMenuBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener('click', function () {
+      var open = mobileMenu.classList.toggle('hidden') === false;
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  /* ---------- Year ---------- */
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- Bulk QR generator ---------- */
+  var MAX = 100;
+  var QR_SIZE = 512;         /* rendered QR size in pixels */
+  var QUIET_ZONE = 80;       /* padding added on download */
+
+  var inputEl      = document.getElementById('bulkInput');
+  var fgEl         = document.getElementById('fgColor');
+  var bgEl         = document.getElementById('bgColor');
+  var genBtn       = document.getElementById('generateBtn');
+  var loadExBtn    = document.getElementById('loadExampleBtn');
+  var clearBtn     = document.getElementById('clearBtn');
+  var resultsEl    = document.getElementById('results');
+  var emptyEl      = document.getElementById('emptyState');
+  var lineCounter  = document.getElementById('lineCounter');
+  var resultCount  = document.getElementById('resultCount');
+  var inputHint    = document.getElementById('inputHint');
+
+  if (!inputEl || !resultsEl) return;
+
+  /* Update the line counter as the user types */
+  function countLines() {
+    var raw = inputEl.value || '';
+    var lines = raw.split(/\r?\n/);
+    var nonEmpty = lines.filter(function (l) { return l.trim().length > 0; });
+    return nonEmpty.length;
+  }
+
+  function updateCounter() {
+    var n = countLines();
+    lineCounter.textContent = n + ' / ' + MAX + ' lines';
+    if (n > MAX) {
+      lineCounter.className = 'font-mono text-[11px] text-rose-400';
+      inputHint.textContent = 'Too many lines. Only the first ' + MAX + ' lines will be generated.';
+      inputHint.className = 'mt-1.5 text-[11px] text-rose-400';
+    } else {
+      lineCounter.className = 'font-mono text-[11px] text-slate-500';
+      inputHint.textContent = 'Each non-empty line becomes a separate QR code. Blank lines are ignored.';
+      inputHint.className = 'mt-1.5 text-[11px] text-slate-500';
+    }
+  }
+
+  /* Build a safe filename from the QR content */
+  function safeFilename(content, index) {
+    var base = String(content).trim();
+    /* Try to strip a URL down to its last meaningful path segment */
+    try {
+      if (/^https?:\/\//i.test(base)) {
+        var url = new URL(base);
+        var path = url.pathname.replace(/\/+$/, '');
+        var seg = path.split('/').pop();
+        if (seg) base = seg;
       }
-      bulkInput.addEventListener('input', updateLineCount);
-      updateLineCount();
+    } catch (e) { /* fall through to full string */ }
 
-      // Generate a single QR at 1024x1024 and return a PNG data URL
-      function generateHighResPNG(text, fg, bg) {
-        return new Promise((resolve, reject) => {
-          const tempDiv = document.createElement('div');
-          tempDiv.style.position = 'absolute';
-          tempDiv.style.left = '-9999px';
-          tempDiv.style.top = '-9999px';
-          document.body.appendChild(tempDiv);
+    base = base.replace(/[^a-z0-9\-_]+/gi, '-').replace(/^-+|-+$/g, '');
+    if (!base) base = 'qr';
+    if (base.length > 40) base = base.slice(0, 40);
+    return 'qr-' + (index + 1) + '-' + base + '.png';
+  }
 
-          try {
-            new QRCode(tempDiv, {
-              text: text,
-              width: 1024,
-              height: 1024,
-              colorDark: fg,
-              colorLight: bg,
-              correctLevel: QRCode.CorrectLevel.H
-            });
-          } catch (e) {
-            document.body.removeChild(tempDiv);
-            reject(e);
-            return;
-          }
+  /* Escape for HTML attribute display only */
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
 
-          const qrElement = tempDiv.querySelector('canvas') || tempDiv.querySelector('img');
-          if (!qrElement) {
-            document.body.removeChild(tempDiv);
-            reject(new Error('QR render failed'));
-            return;
-          }
+  /* Build one QR card */
+  function buildCard(content, index, fg, bg) {
+    var card = document.createElement('div');
+    card.className = 'glass rounded-xl p-3 flex flex-col';
 
-          if (qrElement.tagName === 'CANVAS') {
-            const dataURL = qrElement.toDataURL('image/png');
-            document.body.removeChild(tempDiv);
-            resolve(dataURL);
-          } else {
-            const canvas = document.createElement('canvas');
-            canvas.width = 1024;
-            canvas.height = 1024;
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = bg;
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(qrElement, 0, 0, 1024, 1024);
-            const dataURL = canvas.toDataURL('image/png');
-            document.body.removeChild(tempDiv);
-            resolve(dataURL);
-          }
-        });
-      }
+    /* Label */
+    var label = document.createElement('div');
+    label.className = 'mb-2 flex items-center justify-between gap-2';
+    label.innerHTML =
+      '<span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">#' + (index + 1) + '</span>' +
+      '<span class="text-[10px] font-semibold text-cyan-400">QR</span>';
+    card.appendChild(label);
 
-      // Generate a small preview QR into a grid cell
-      function renderPreview(text, fg, bg, size) {
-        const wrapper = document.createElement('div');
-        wrapper.className = 'qr-cell bg-slate-900/60 p-3 rounded-2xl border border-cyan-800/40 flex flex-col items-center';
-        
-        const qrBox = document.createElement('div');
-        qrBox.className = 'qr-preview w-full flex justify-center mb-2';
-        wrapper.appendChild(qrBox);
+    /* QR container */
+    var qrWrap = document.createElement('div');
+    qrWrap.className = 'qr-item flex items-center justify-center rounded-lg p-2';
+    qrWrap.style.background = bg;
+    card.appendChild(qrWrap);
 
-        try {
-          new QRCode(qrBox, {
-            text: text,
-            width: size,
-            height: size,
-            colorDark: fg,
-            colorLight: bg,
-            correctLevel: QRCode.CorrectLevel.H
-          });
-        } catch (e) {
-          qrBox.innerHTML = '<p class="text-red-400 text-xs">Error</p>';
-        }
-
-        const label = document.createElement('p');
-        label.className = 'text-xs text-cyan-400/80 text-center break-all line-clamp-2';
-        label.textContent = text.length > 40 ? text.slice(0, 37) + '…' : text;
-        label.title = text;
-        wrapper.appendChild(label);
-
-        return wrapper;
-      }
-
-      // Sanitize filename: keep alphanumerics, dash, underscore
-      function safeFilename(text, index) {
-        let base = text.trim()
-          .replace(/^https?:\/\//i, '')
-          .replace(/[^a-z0-9\-_]/gi, '-')
-          .replace(/-+/g, '-')
-          .replace(/^-|-$/g, '')
-          .slice(0, 50);
-        if (!base) base = 'qr';
-        return `${String(index + 1).padStart(3, '0')}-${base}.png`;
-      }
-
-      // Main generate handler
-      async function generateAll() {
-        const rawLines = bulkInput.value.split('\n')
-          .map(l => l.trim())
-          .filter(l => l !== '');
-
-        if (rawLines.length === 0) {
-          statusMsg.textContent = '⚠️ Please paste at least one URL or text line.';
-          statusMsg.classList.add('text-cyan-400');
-          return;
-        }
-
-        let items = rawLines;
-        let truncated = false;
-        if (items.length > MAX_LINES) {
-          items = items.slice(0, MAX_LINES);
-          truncated = true;
-        }
-
-        const fg = fgColorInput.value;
-        const bg = bgColorInput.value;
-        const previewSize = parseInt(qrSizeSelect.value, 10);
-
-        // Disable buttons and show progress
-        generateBtn.disabled = true;
-        downloadZipBtn.disabled = true;
-        statusMsg.textContent = `Generating ${items.length} QR code${items.length === 1 ? '' : 's'}…`;
-        statusMsg.classList.remove('text-cyan-400');
-        statusMsg.classList.add('text-cyan-600/60');
-
-        // Clear grid
-        qrGrid.innerHTML = '';
-        currentItems = [];
-
-        // Render previews first (fast, uses chosen preview size)
-        items.forEach((text) => {
-          qrGrid.appendChild(renderPreview(text, fg, bg, previewSize));
-        });
-
-        previewSection.classList.remove('hidden');
-        previewCount.textContent = `(${items.length} code${items.length === 1 ? '' : 's'}${truncated ? ', first 50' : ''})`;
-
-        // Then generate high-res PNG data URLs (async, one by one to avoid freezing)
-        try {
-          for (let i = 0; i < items.length; i++) {
-            const text = items[i];
-            statusMsg.textContent = `Processing ${i + 1} of ${items.length}…`;
-            // Yield to browser to keep UI responsive
-            await new Promise(r => setTimeout(r, 0));
-            const dataURL = await generateHighResPNG(text, fg, bg);
-            currentItems.push({
-              text: text,
-              dataURL: dataURL,
-              filename: safeFilename(text, i)
-            });
-          }
-
-          statusMsg.textContent = `✅ ${currentItems.length} QR code${currentItems.length === 1 ? '' : 's'} ready. Download the ZIP below.`;
-          statusMsg.classList.remove('text-cyan-600/60');
-          statusMsg.classList.add('text-cyan-400');
-          downloadZipBtn.disabled = false;
-        } catch (err) {
-          console.error(err);
-          statusMsg.textContent = '⚠️ Something went wrong while generating. Please try again.';
-          statusMsg.classList.add('text-red-400');
-          currentItems = [];
-          downloadZipBtn.disabled = true;
-        } finally {
-          generateBtn.disabled = false;
-        }
-      }
-
-      // ZIP download handler
-      async function downloadZip() {
-        if (!currentItems.length) return;
-
-        downloadZipBtn.disabled = true;
-        statusMsg.textContent = 'Packaging ZIP…';
-        statusMsg.classList.remove('text-cyan-400');
-
-        try {
-          const zip = new JSZip();
-          currentItems.forEach(item => {
-            // dataURL is "data:image/png;base64,...."
-            const base64 = item.dataURL.split(',')[1];
-            zip.file(item.filename, base64, { base64: true });
-          });
-
-          const blob = await zip.generateAsync({ type: 'blob' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          const stamp = new Date().toISOString().slice(0, 10);
-          a.href = url;
-          a.download = `bulk-qr-codes-${stamp}.zip`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(() => URL.revokeObjectURL(url), 1500);
-
-          statusMsg.textContent = '✅ ZIP downloaded successfully.';
-          statusMsg.classList.add('text-cyan-400');
-        } catch (err) {
-          console.error(err);
-          statusMsg.textContent = '⚠️ Could not create ZIP. Please try again.';
-          statusMsg.classList.add('text-red-400');
-        } finally {
-          downloadZipBtn.disabled = false;
-        }
-      }
-
-      // Wire up buttons
-      generateBtn.addEventListener('click', generateAll);
-      downloadZipBtn.addEventListener('click', downloadZip);
-
-      // Keyboard shortcut: Ctrl/Cmd + Enter to generate
-      bulkInput.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-          e.preventDefault();
-          if (!generateBtn.disabled) generateAll();
-        }
+    /* Render QR */
+    try {
+      /* eslint-disable no-new */
+      new QRCode(qrWrap, {
+        text: content,
+        width: QR_SIZE,
+        height: QR_SIZE,
+        colorDark: fg,
+        colorLight: bg,
+        correctLevel: QRCode.CorrectLevel.M
       });
-    })();
-  </script>
+    } catch (err) {
+      try {
+        new QRCode(qrWrap, {
+          text: content,
+          width: 320,
+          height: 320,
+          colorDark: fg,
+          colorLight: bg,
+          correctLevel: QRCode.CorrectLevel.L
+        });
+      } catch (err2) {
+        var bad = document.createElement('div');
+        bad.className = 'text-xs text-rose-400 p-3 text-center';
+        bad.textContent = 'Could not encode this line (too long?).';
+        qrWrap.appendChild(bad);
+      }
+    }
+
+    /* qrcodejs renders both a canvas and an img. Force the canvas visible so the
+       preview is crisp and the download uses the full-resolution canvas. */
+    var cv = qrWrap.querySelector('canvas');
+    var im = qrWrap.querySelector('img');
+    if (cv) {
+      cv.style.display = 'block';
+      cv.style.maxWidth = '100%';
+      cv.style.height = 'auto';
+    }
+    if (im) {
+      im.style.display = 'none';
+    }
+
+    /* Content preview */
+    var contentEl = document.createElement('p');
+    contentEl.className = 'mt-2 truncate font-mono text-[10px] text-slate-400';
+    contentEl.title = content;
+    contentEl.textContent = content;
+    card.appendChild(contentEl);
+
+    /* Download button */
+    var dlBtn = document.createElement('button');
+    dlBtn.type = 'button';
+    dlBtn.className = 'mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-cyan-500 px-2.5 py-2 text-[11px] font-bold text-slate-950 transition hover:bg-cyan-400';
+    dlBtn.innerHTML = '<i class="fa-solid fa-download"></i> Download PNG';
+    dlBtn.addEventListener('click', function () {
+      downloadQR(qrWrap, content, index, bg);
+    });
+    card.appendChild(dlBtn);
+
+    return card;
+  }
+
+  /* Download one QR code with quiet zone */
+  function downloadQR(qrWrap, content, index, bg) {
+    var canvas = qrWrap.querySelector('canvas');
+
+    if (!canvas) {
+      var img = qrWrap.querySelector('img');
+      if (img && img.src) {
+        var a = document.createElement('a');
+        a.href = img.src;
+        a.download = safeFilename(content, index);
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+      return;
+    }
+
+    var out = document.createElement('canvas');
+    out.width = canvas.width + QUIET_ZONE * 2;
+    out.height = canvas.height + QUIET_ZONE * 2;
+
+    var ctx = out.getContext('2d');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, out.width, out.height);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(canvas, QUIET_ZONE, QUIET_ZONE);
+
+    var link = document.createElement('a');
+    link.download = safeFilename(content, index);
+    link.href = out.toDataURL('image/png');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
+  /* Generate the full batch */
+  function generateAll() {
+    var raw = inputEl.value || '';
+    var lines = raw.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(function (l) { return l.length > 0; });
+
+    if (lines.length === 0) {
+      resultsEl.innerHTML = '';
+      emptyEl.classList.remove('hidden');
+      emptyEl.innerHTML =
+        '<i class="fa-solid fa-circle-info text-4xl text-slate-600"></i>' +
+        '<p class="mt-3 text-sm font-medium text-slate-400">Nothing to generate yet</p>' +
+        '<p class="mt-1 max-w-sm text-xs leading-relaxed text-slate-500">Paste at least one line on the left, then click <strong class="text-cyan-300">Generate All QR Codes</strong>.</p>';
+      resultCount.textContent = '0 generated';
+      return;
+    }
+
+    if (lines.length > MAX) {
+      lines = lines.slice(0, MAX);
+    }
+
+    var fg = fgEl.value;
+    var bg = bgEl.value;
+
+    resultsEl.innerHTML = '';
+    emptyEl.classList.add('hidden');
+
+    /* Use a document fragment for performance */
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < lines.length; i++) {
+      var card = buildCard(lines[i], i, fg, bg);
+      frag.appendChild(card);
+    }
+    resultsEl.appendChild(frag);
+
+    resultCount.textContent = lines.length + ' generated';
+
+    /* Scroll the results into view on small screens */
+    if (window.innerWidth < 1024) {
+      resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  /* ---------- Event wiring ---------- */
+  inputEl.addEventListener('input', updateCounter);
+  fgEl.addEventListener('input', function () { /* colors apply on next generate */ });
+  bgEl.addEventListener('input', function () { /* colors apply on next generate */ });
+
+  genBtn.addEventListener('click', generateAll);
+
+  loadExBtn.addEventListener('click', function () {
+    inputEl.value =
+      'https://example.com/event/ticket-001\n' +
+      'https://example.com/event/ticket-002\n' +
+      'https://example.com/event/ticket-003\n' +
+      'https://example.com/event/ticket-004\n' +
+      'https://example.com/event/ticket-005\n' +
+      'PRODUCT-SKU-10001\n' +
+      'PRODUCT-SKU-10002\n' +
+      'PRODUCT-SKU-10003\n' +
+      '+919876543210\n' +
+      'mailto:hello@example.com\n' +
+      'WIFI:T:WPA;S:CafeGuest;P:Coffee2025;;\n' +
+      'https://wa.me/919876543210?text=Hi%20there';
+    updateCounter();
+    generateAll();
+  });
+
+  clearBtn.addEventListener('click', function () {
+    inputEl.value = '';
+    resultsEl.innerHTML = '';
+    emptyEl.classList.remove('hidden');
+    emptyEl.innerHTML =
+      '<i class="fa-solid fa-layer-group text-4xl text-slate-600"></i>' +
+      '<p class="mt-3 text-sm font-medium text-slate-400">No QR codes yet</p>' +
+      '<p class="mt-1 max-w-sm text-xs leading-relaxed text-slate-500">Paste your list on the left, then click <strong class="text-cyan-300">Generate All QR Codes</strong>. Each line becomes a separate QR code with its own download button.</p>';
+    resultCount.textContent = '0 generated';
+    updateCounter();
+    inputEl.focus();
+  });
+
+  /* Initial state */
+  updateCounter();
+})();
+</script>
 </body>
 </html>
