@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free YouTube QR Code Generator — Instant Channel &amp; Video QR Maker</title>
+<meta name="description" content="Free YouTube QR code generator. Turn your channel handle, video URL or Shorts link into a scannable QR code that opens YouTube in one tap — with optional subscribe confirmation. 100% client-side, no upload, no sign-up, high-res PNG download.">
+<meta name="keywords" content="free YouTube QR code generator, create YouTube channel QR code, YouTube video subscribe QR maker, YouTube QR code, QR code for YouTube, YouTube Shorts QR, YouTube channel QR, subscribe QR code, youtube.com QR code">
+<meta name="author" content="Free QR Generator">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="referrer" content="no-referrer-when-downgrade" />
+<link rel="canonical" href="https://9501543997gurpreetsingh-maker.github.io/youtube-qr.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://9501543997gurpreetsingh-maker.github.io/youtube-qr.html">
+<meta property="og:title" content="Free YouTube QR Code Generator — Instant Channel &amp; Video QR Maker">
+<meta property="og:description" content="Turn your channel handle, video URL or Shorts link into a scannable QR code. 100% client-side, no upload, high-res PNG download.">
+<meta property="og:site_name" content="Free QR Generator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free YouTube QR Code Generator — Instant Channel &amp; Video QR Maker">
+<meta name="twitter:description" content="Turn your channel handle, video URL or Shorts link into a scannable QR code. 100% client-side, no upload, high-res PNG download.">
+<meta name="theme-color" content="#020617">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+      },
+      colors: {
+        slate: { 950: '#020617', 925: '#040b1a' }
+      }
+    }
+  }
+}
+</script>
+<style>
+  html { -webkit-text-size-adjust: 100%; }
+  body { background-color: #020617; }
+  .glow-cyan {
+    background-image:
+      radial-gradient(60rem 30rem at 50% -10%, rgba(34,211,238,.18), transparent 70%),
+      radial-gradient(40rem 20rem at 85% 10%, rgba(6,182,212,.14), transparent 70%);
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(148,163,184,.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148,163,184,.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+  .glass {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  #qrBox canvas,
+  #qrBox img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+  input::placeholder { color: #64748b; }
+  input[type="color"] {
+    -webkit-appearance: none;
+    appearance: none;
+    border: none;
+    width: 100%;
+    height: 44px;
+    background: transparent;
+    cursor: pointer;
+  }
+  input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+  input[type="color"]::-webkit-color-swatch {
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 0.5rem;
+  }
+  input[type="color"]::-moz-color-swatch {
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 0.5rem;
+  }
+  .checkbox-custom {
+    accent-color: #06b6d4;
+  }
+</style>
+
+<!-- FAQPage JSON-LD Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this YouTube QR code generator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The YouTube QR code generator on this page is completely free, requires no sign-up, no email address and no account. You can create unlimited YouTube channel QR codes, video QR codes and Shorts QR codes, toggle the subscribe confirmation option, customize the foreground and background colors, and download a PNG at any time. The tool is supported by a single small advertisement on the page; the QR generation itself is not gated, watermarked or limited in any way."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does a YouTube QR code work when someone scans it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The QR code encodes a standard YouTube URL. For a channel it is https://www.youtube.com/@yourhandle, for a video it is https://www.youtube.com/watch?v=VIDEO_ID, and for a Short it is https://www.youtube.com/shorts/SHORT_ID. When someone scans the code with their phone camera, the link opens in the YouTube app if it is installed, or in a mobile browser if it is not. If the app is installed, the channel or video opens directly inside YouTube — no typing, no searching — so the visitor can tap Subscribe or play the video in one step."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the ?sub_confirmation=1 parameter do on a YouTube channel QR code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When you add ?sub_confirmation=1 to a YouTube channel URL, YouTube shows a one-tap subscribe confirmation popup as soon as the page loads. The visitor sees a small dialog asking them to confirm the subscription, and a single tap completes the subscribe. This is the standard trick for QR codes printed on flyers, posters and packaging: instead of landing on the channel page and hoping the visitor finds the Subscribe button, the popup appears immediately. Note that the parameter only has an effect on channel URLs — it does nothing on video, Shorts or youtu.be URLs, so this generator applies it only to channel links."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I create a QR code for a YouTube Shorts video or a specific video?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Paste the full URL of the Short or video into the input field — for example https://www.youtube.com/shorts/abc123XYZ or https://www.youtube.com/watch?v=abc123XYZ or the short form https://youtu.be/abc123XYZ — and this generator encodes it exactly as-is. When scanned, YouTube opens the video or Short directly inside the app. This is the easiest way to drive traffic from a QR code on a flyer, poster or product packaging to a specific video without asking the visitor to search your channel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where should I print or place my YouTube QR code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The downloaded PNG is high resolution (512x512 pixels with a quiet zone), so it prints cleanly at any size from a 3 cm sticker to an A4 poster. Common placements: a small sticker on a product packaging insert, a business card or email signature, a flyer or poster, a trade show booth banner, a conference name badge, a book or magazine insert, a workshop handout, a restaurant menu, an event programme, a TikTok or Instagram cross-promotion card, or a website and email signature. Keep the code at least 2 cm wide for reliable scanning, avoid glossy laminate that reflects overhead lights, and test the printed code with both an iPhone and an Android phone before you print a batch."
+      }
+    }
+  ]
+}
+</script>
+</head>
+
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+
+<!-- ================= NAVBAR ================= -->
+<header class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur-xl">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8" aria-label="Main navigation">
+    <a href="index.html" class="flex items-center gap-2.5 group">
+      <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-500/15 ring-1 ring-cyan-500/40 transition group-hover:bg-cyan-500/25">
+        <i class="fa-solid fa-qrcode text-cyan-400"></i>
+      </span>
+      <span class="text-base font-extrabold tracking-tight text-white">Free QR <span class="text-cyan-400">Generator</span></span>
+    </a>
+
+    <div class="hidden items-center gap-0.5 xl:flex">
+      <a href="index.html" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Home</a>
+      <a href="youtube-qr.html" aria-current="page" class="rounded-lg bg-cyan-500/10 px-2.5 py-2 text-sm font-semibold text-cyan-300 ring-1 ring-cyan-500/30">YouTube QR</a>
+      <a href="wifi-qr.html" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">WiFi</a>
+      <a href="whatsapp-qr.html" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">WhatsApp</a>
+      <a href="bulk-qr.html" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Bulk</a>
+      <a href="instagram-qr.html" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Instagram</a>
+      <a href="vcard-qr.html" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">vCard</a>
+      <a href="about.html" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">About</a>
+      <a href="privacy.html" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Privacy</a>
+      <a href="contact.html" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Contact</a>
+    </div>
+
+    <button id="mobileMenuBtn" class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-300 ring-1 ring-white/10 xl:hidden" aria-label="Toggle navigation menu" aria-expanded="false">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </nav>
+
+  <div id="mobileMenu" class="hidden border-t border-white/10 bg-slate-950 px-4 py-3 xl:hidden">
+    <div class="flex flex-col gap-1">
+      <a href="index.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">Home</a>
+      <a href="youtube-qr.html" class="rounded-lg bg-cyan-500/10 px-3 py-2 text-sm font-semibold text-cyan-300">YouTube QR Generator</a>
+      <a href="wifi-qr.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">WiFi QR</a>
+      <a href="whatsapp-qr.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">WhatsApp QR</a>
+      <a href="bulk-qr.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">Bulk QR</a>
+      <a href="instagram-qr.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">Instagram QR</a>
+      <a href="vcard-qr.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">vCard QR</a>
+      <a href="about.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">About</a>
+      <a href="privacy.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">Privacy</a>
+      <a href="contact.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">Contact</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="relative overflow-hidden glow-cyan">
+  <div class="absolute inset-0 grid-bg pointer-events-none"></div>
+  <div class="relative mx-auto max-w-7xl px-4 pt-14 pb-10 sm:px-6 lg:px-8 lg:pt-20">
+    <div class="mx-auto max-w-3xl text-center">
+      <span class="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-cyan-300">
+        <i class="fa-brands fa-youtube text-[10px]"></i> 100% Client-Side · No Upload · No Sign-Up
+      </span>
+      <h1 class="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+        Free YouTube QR Code Generator
+        <span class="block bg-gradient-to-r from-cyan-400 to-sky-300 bg-clip-text text-transparent">Instant Channel &amp; Video QR Maker</span>
+      </h1>
+      <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
+        Turn your YouTube channel handle, video URL or Shorts link into a scannable QR code. Viewers scan with their phone
+        camera, YouTube opens directly on your channel or video, and they tap Subscribe. Perfect for creators, educators
+        and brands. Everything is generated
+        <strong class="font-semibold text-slate-200">inside your browser</strong> — your link never leaves your device.
+      </p>
+      <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="#generator" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-500 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:bg-cyan-400 sm:w-auto">
+          <i class="fa-solid fa-qrcode"></i> Create My YouTube QR
+        </a>
+        <a href="#guide" class="inline-flex w-full items-center justify-center gap-2 rounded-xl glass px-6 py-3 text-sm font-semibold text-slate-200 transition hover:border-cyan-500/50 sm:w-auto">
+          <i class="fa-solid fa-book-open text-cyan-400"></i> Read the Guide
+        </a>
+      </div>
+      <p class="mt-4 text-xs text-slate-500">
+        <i class="fa-solid fa-circle-check mr-1 text-cyan-400"></i> Works for channels, videos, Shorts · Subscribe confirmation option · High-res PNG
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GENERATOR TOOL ================= -->
+<section id="generator" class="relative mx-auto max-w-7xl scroll-mt-24 px-4 pb-6 sm:px-6 lg:px-8">
+  <div class="glass overflow-hidden rounded-2xl shadow-2xl shadow-black/50">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
+      <div class="flex items-center gap-2.5">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/15 ring-1 ring-cyan-500/40">
+          <i class="fa-brands fa-youtube text-sm text-cyan-400"></i>
+        </span>
+        <div>
+          <h2 class="text-sm font-bold text-white">YouTube QR Code Generator</h2>
+          <p class="text-[11px] text-slate-500">Live preview · updates as you type · downloads a 512px PNG with quiet zone</p>
+        </div>
+      </div>
+      <span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-semibold text-cyan-300">
+        <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-400"></span> Live
+      </span>
+    </div>
+
+    <div class="grid gap-6 p-5 lg:grid-cols-2 lg:p-6">
+      <!-- Left: inputs -->
+      <div class="space-y-4">
+        <div>
+          <label for="ytInput" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-400">Channel Handle, Video URL or Shorts URL</label>
+          <input id="ytInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+            class="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-3 font-mono text-sm text-slate-100 outline-none transition focus:border-cyan-500/70 focus:ring-2 focus:ring-cyan-500/20"
+            placeholder="@yourchannel  or  https://www.youtube.com/watch?v=abc123XYZ">
+          <p class="mt-1.5 text-[11px] text-slate-500">
+            Type a <strong class="text-slate-300">@handle</strong> (or plain handle) for a channel QR, or paste a full
+            <strong class="text-slate-300">https://…</strong> URL for a video, Short or /channel/ page. Leading
+            <span class="font-mono text-cyan-300">@</span> and <span class="font-mono text-cyan-300">youtube.com/</span>
+            are handled automatically.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-white/10 bg-slate-950/70 p-4 transition hover:border-cyan-500/30">
+          <label class="flex cursor-pointer items-start gap-3">
+            <input id="subConfirm" type="checkbox" class="checkbox-custom mt-0.5 h-4 w-4">
+            <span>
+              <span class="block text-sm font-medium text-slate-200">Auto-add subscribe confirmation</span>
+              <span class="mt-1 block text-[11px] leading-relaxed text-slate-500">
+                Appends <span class="font-mono text-cyan-300">?sub_confirmation=1</span> to channel URLs so YouTube shows
+                a one-tap subscribe popup. Ignored for video, Shorts and youtu.be URLs.
+              </span>
+            </span>
+          </label>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="fgColor" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-400">Foreground Color</label>
+            <input id="fgColor" type="color" value="#000000">
+          </div>
+          <div>
+            <label for="bgColor" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-400">Background Color</label>
+            <input id="bgColor" type="color" value="#ffffff">
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="loadExampleBtn" type="button"
+            class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-cyan-500/40">
+            <i class="fa-solid fa-lightbulb text-cyan-400"></i> Load Example
+          </button>
+          <button id="clearBtn" type="button"
+            class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-transparent px-4 py-2.5 text-sm font-semibold text-slate-400 transition hover:border-rose-500/40 hover:text-rose-300">
+            <i class="fa-solid fa-xmark"></i> Clear
+          </button>
+        </div>
+
+        <div class="rounded-xl border border-white/10 bg-slate-950/50 p-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Encoded URL</p>
+            <button id="copyLinkBtn" type="button"
+              class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-300 transition hover:border-cyan-500/40 hover:text-cyan-300">
+              <i class="fa-regular fa-copy"></i> Copy URL
+            </button>
+          </div>
+          <code id="ytUrl" class="mt-1.5 block break-all font-mono text-[11px] text-cyan-300">https://www.youtube.com/@yourchannel</code>
+        </div>
+
+        <div class="rounded-xl border border-white/10 bg-slate-950/50 p-3.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">What you can encode</p>
+          <ul class="mt-1.5 space-y-1 text-[11px] text-slate-400">
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Channel: <span class="font-mono text-cyan-300">@yourchannel</span> or <span class="font-mono text-cyan-300">yourchannel</span></li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Video: <span class="font-mono text-cyan-300">https://youtube.com/watch?v=…</span></li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Short: <span class="font-mono text-cyan-300">https://youtube.com/shorts/…</span></li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Short link: <span class="font-mono text-cyan-300">https://youtu.be/…</span></li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Legacy: <span class="font-mono text-cyan-300">https://youtube.com/channel/UC…</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right: preview + download -->
+      <div class="flex flex-col">
+        <div class="glass rounded-2xl p-5 sm:p-6">
+          <div class="mb-3 flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Live QR Preview</span>
+            <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-cyan-400">
+              <i class="fa-solid fa-lock text-[10px]"></i> Generated in your browser
+            </span>
+          </div>
+
+          <div class="flex items-center justify-center">
+            <div id="qrBox" class="hidden rounded-xl p-4" style="max-width: 280px;"></div>
+            <div id="qrEmpty" class="flex h-[280px] w-full max-w-[280px] flex-col items-center justify-center rounded-xl border border-dashed border-white/15 bg-slate-950/40 text-center">
+              <i class="fa-brands fa-youtube text-3xl text-slate-600"></i>
+              <p class="mt-3 text-sm font-medium text-slate-400">Enter a channel handle or URL</p>
+              <p class="mt-1 text-xs text-slate-500">The QR preview appears here instantly.</p>
+            </div>
+          </div>
+
+          <button id="downloadBtn" type="button" disabled
+            class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-500 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-50">
+            <i class="fa-solid fa-download"></i> Download PNG
+          </button>
+
+          <p class="mt-3 text-center text-[11px] text-slate-500">
+            512 × 512 px · with quiet zone · prints cleanly at any size
+          </p>
+
+          <!-- Monetization Ad Slot (300x250) — right below the QR download button -->
+          <div style="text-align:center; margin: 24px auto;">
+            <p style="font-size: 10px; color: #94a3b8; margin-bottom: 6px; text-transform: uppercase;">Advertisement</p>
+            <div style="min-height:250px; min-width:300px; display:inline-block;">
+              <script>
+              (function(dvsd){
+              var d = document,
+                  s = d.createElement('script'),
+                  l = d.currentScript || d.scripts[d.scripts.length - 1];
+              s.settings = dvsd || {};
+              s.src = "\/\/unfoldedtrade.com\/bLXEV.s\/doGQlm0nY\/WCci\/oeTmI9dupZhUvlVkKPKT\/c\/3\/N-z\/AGx\/MAznchtBNfz-cT3\/MhD\/EA0oMSQh";
+              s.async = true;
+              s.referrerPolicy = 'no-referrer-when-downgrade';
+              l.parentNode.insertBefore(s, l);
+              })({})
+              </script>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="mt-4 text-center text-xs text-slate-500">
+    <i class="fa-solid fa-shield-halved mr-1 text-cyan-400"></i>
+    Your channel handle and URL are processed locally in this tab. Open DevTools → Network and verify zero requests while you type.
+  </p>
+</section>
+
+<!-- ================= SEO GUIDE ================= -->
+<section id="guide" class="mx-auto max-w-7xl scroll-mt-24 px-4 py-14 sm:px-6 lg:px-8">
+  <div class="grid gap-10 lg:grid-cols-3">
+    <div class="lg:col-span-2">
+
+      <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">How YouTubers, Educators &amp; Brands Grow Subscribers with YouTube QR Codes</h2>
+      <div class="mt-5 space-y-4 text-[15px] leading-relaxed text-slate-400">
+        <p>
+          YouTube has over two and a half billion logged-in monthly users, and for a huge number of creators, educators
+          and brands it is the single most important distribution channel. But getting someone from "I saw your video" to
+          "I subscribed" still has friction. On a phone, finding a channel means remembering the handle, opening the app,
+          typing into search, and hoping you land on the right one. On a flyer, a poster, a product packaging insert, a
+          book page or a business card, there is no link to click at all. A YouTube QR code removes every bit of that
+          friction: one scan, one tap, and the viewer is on your channel or watching your video.
+        </p>
+        <p>
+          The QR code encodes a standard YouTube URL — for a channel it is
+          <code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[0.85em] text-cyan-300">https://www.youtube.com/@yourhandle</code>,
+          for a video it is
+          <code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[0.85em] text-cyan-300">https://www.youtube.com/watch?v=VIDEO_ID</code>,
+          and for a Short it is
+          <code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[0.85em] text-cyan-300">https://www.youtube.com/shorts/SHORT_ID</code>.
+          When someone scans it with their phone camera — an iPhone on iOS 11 or later, or an Android phone with Google
+          Lens built into the camera — the operating system recognizes the URL and offers to open it. If the YouTube app
+          is installed, the channel or video opens directly inside the app; if not, the link opens in the mobile browser.
+          Either way, the viewer is one tap away from subscribing.
+        </p>
+
+        <h3 class="mt-8 text-xl font-bold text-white">The Subscribe Confirmation Trick: ?sub_confirmation=1</h3>
+        <p>
+          YouTube supports a small but powerful query parameter on channel URLs:
+          <code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[0.85em] text-cyan-300">?sub_confirmation=1</code>.
+          When you add it to a channel URL, YouTube shows a one-tap subscribe confirmation popup as soon as the page loads.
+          Instead of landing on the channel page and hoping the viewer finds the red Subscribe button, the popup appears
+          immediately and a single tap completes the subscription. This is the standard trick for QR codes printed on
+          flyers, posters, book inserts and product packaging — the entire purpose of the QR code is to convert a scan into
+          a subscriber, so removing the last tap is worth doing. The checkbox in this generator adds the parameter
+          automatically when you paste a channel URL. It has no effect on video, Shorts or youtu.be URLs, so the tool
+          ignores it for those — the cleanest way to handle the edge case.
+        </p>
+
+        <h3 class="mt-8 text-xl font-bold text-white">YouTubers: Cross-Platform Growth Offline</h3>
+        <p>
+          Creators use YouTube QR codes to bridge platforms and physical spaces. A TikTok creator puts a QR code on the
+          last frame of every video, pointing at their YouTube channel — now the TikTok audience can find YouTube without
+          a link in the bio that most people never click. An Instagram creator prints a QR code on a business card or
+          packaging insert and hands it out at a meetup. A podcaster puts a QR code in the show notes, on the cover art
+          and on the podcast's media kit. A newsletter writer embeds a QR code that points to the newest video. A
+          musician puts a QR code on the back of merchandise — a T-shirt, a tote bag, a vinyl sleeve — and the fan scans
+          it to watch the behind-the-scenes video. Every one of these is a place where you cannot paste a clickable link,
+          and the QR code is the only way to keep a URL scannable.
+        </p>
+
+        <h3 class="mt-8 text-xl font-bold text-white">Educators: Turn Every Worksheet Into a Video Lesson</h3>
+        <p>
+          Teachers and educators are some of the heaviest users of YouTube QR codes. A worksheet can carry a QR code that
+          opens a specific YouTube video — a lab demonstration, a historical documentary, a language lesson, a math
+          explainer — so the student can scan with a classroom tablet and watch immediately. A textbook, a workbook or a
+          printed revision guide can carry a QR code on every chapter that opens the accompanying video. A school library
+          can print a QR code on the shelf label of a book so the student can watch the author interview or the
+          adaptation trailer. Because YouTube is free and ubiquitous, a QR code in a printed worksheet works for every
+          student regardless of device or app store.
+        </p>
+
+        <h3 class="mt-8 text-xl font-bold text-white">Brands: Turn Packaging Into a Subscriber Funnel</h3>
+        <p>
+          Brands use YouTube QR codes to close the loop between a physical product and the channel that supports it. A
+          cosmetics brand prints a QR code on the box of a new product; scanning it opens a tutorial video that shows how
+          to use it. A coffee brand prints a QR code on the bag; scanning it opens the story of the farm that grew the
+          beans. A consumer-electronics brand puts a QR code on the setup card; scanning it opens a 90-second "how to
+          unbox and set up" video instead of forcing the customer to read a 40-page manual. Each of these is a moment
+          where the QR code turns a passive consumer into an engaged subscriber — the exact behaviour that grows a channel.
+        </p>
+
+        <h3 class="mt-8 text-xl font-bold text-white">Events, Conferences &amp; Trade Shows</h3>
+        <p>
+          Conferences and trade shows are where YouTube QR codes get genuinely useful. A speaker puts a QR code on the
+          last slide of their talk pointing to a longer video, or on their conference badge pointing to their channel. A
+          booth banner carries a QR code to the company's demo videos. A workshop handout carries a QR code for the
+          recording of a session the attendee could not attend. A poster session carries a QR code for a video abstract
+          that is too long to fit on the poster. In every case the QR code extends the moment of curiosity beyond the
+          event's end date — the viewer scans, subscribes, and stays connected for months.
+        </p>
+
+        <h3 class="mt-8 text-xl font-bold text-white">Restaurants, Cafes &amp; Retail</h3>
+        <p>
+          A local restaurant with a busy YouTube channel — cooking videos, behind-the-scenes, staff stories — prints a QR
+          code on the table card so a customer watching food content can immediately subscribe. A retail shop puts a QR
+          code next to a product to link to a review or unboxing video. A service business puts a QR code on the counter
+          sign to link to testimonials. In all of these cases the YouTube QR code converts a moment of interest into a
+          permanent channel subscription, and it does so with a code that works offline and never expires.
+        </p>
+
+        <h3 class="mt-8 text-xl font-bold text-white">How to Create a YouTube QR Code in 4 Steps</h3>
+        <p>
+          <strong class="text-slate-200">Step 1 — Enter the handle or URL.</strong> For a channel, type your YouTube
+          handle with or without the <span class="font-mono text-cyan-300">@</span> — for example
+          <span class="font-mono text-cyan-300">@yourchannel</span> or
+          <span class="font-mono text-cyan-300">yourchannel</span>. The generator builds
+          <span class="font-mono text-cyan-300">https://www.youtube.com/@yourchannel</span>. For a video, Short or
+          /channel/ page, paste the full URL from the Share menu in the YouTube app.
+        </p>
+        <p>
+          <strong class="text-slate-200">Step 2 — Toggle subscribe confirmation.</strong> If your QR code points at a
+          channel, tick the “Auto-add subscribe confirmation” checkbox. The URL becomes
+          <span class="font-mono text-cyan-300">https://www.youtube.com/@yourchannel?sub_confirmation=1</span> and YouTube
+          shows a one-tap subscribe popup on scan. For video and Shorts URLs the checkbox is ignored.
+        </p>
+        <p>
+          <strong class="text-slate-200">Step 3 — Pick colors and download.</strong> The default is black on white, which
+          is the most reliable. Pick any foreground and background colors — brand colors are fine as long as contrast
+          stays strong. Click Download PNG to get a 512 × 512 pixel image with an 80-pixel quiet zone around the code.
+          The filename is derived from your handle, so <span class="font-mono text-cyan-300">@yourchannel</span>
+          downloads as <span class="font-mono text-cyan-300">youtube-qr-yourchannel.png</span>.
+        </p>
+        <p>
+          <strong class="text-slate-200">Step 4 — Print and place.</strong> Print at 5-8 cm wide for table tents and
+          cards, 10-15 cm for counter signs and posters. Avoid glossy laminate that reflects overhead lights. Test one
+          printed code with an iPhone and an Android phone before you print a batch, and rotate the QR code whenever you
+          change the destination URL.
+        </p>
+
+        <h3 class="mt-8 text-xl font-bold text-white">Why 100% Client-Side YouTube QR Generation Is Safer</h3>
+        <p>
+          The QR code itself is harmless. The way it is generated is not. Most free online QR generators send your
+          channel handle or video URL to a backend server, which produces a PNG and returns it — and typically logs your
+          request along the way. For a creator whose channel is their livelihood, or a brand tracking a specific video
+          URL, this means your link has been logged on an unvetted third-party server. For a campaign URL with UTM
+          parameters, it leaks your attribution setup to a stranger.
+        </p>
+        <p>
+          This generator has no backend. The QR code is produced entirely by JavaScript running inside your browser tab,
+          using the open-source <span class="font-mono text-cyan-300">qrcodejs</span> library. Your channel handle and URL
+          are held as a JavaScript string in the tab's memory, encoded into the QR pattern on your own CPU, and rendered
+          into a canvas element. When you click Download PNG, the download is produced from that same canvas — the image
+          is created locally and saved to your device without ever touching a network.
+        </p>
+        <p>
+          You can verify the claim yourself. Open DevTools (F12), switch to the Network tab, clear the log, and start
+          typing in the handle field. Watch the request list. It stays empty. Click the download button. Still empty. The
+          only network request on the page is the single advertisement script. That is the standard to demand from any
+          tool that claims to be safe for your brand — not a privacy policy, but verifiable network silence.
+        </p>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="space-y-5">
+        <div class="glass rounded-2xl p-5">
+          <h3 class="flex items-center gap-2 text-sm font-bold text-cyan-300"><i class="fa-solid fa-circle-check"></i> What this tool creates</h3>
+          <ul class="mt-3 space-y-2 text-sm text-slate-300">
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-[10px] text-cyan-400"></i> Channel QR from <span class="font-mono text-cyan-300">@handle</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-[10px] text-cyan-400"></i> Video QR from watch URL</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-[10px] text-cyan-400"></i> Shorts QR from /shorts/ URL</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-[10px] text-cyan-400"></i> youtu.be short links</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-[10px] text-cyan-400"></i> Optional <span class="font-mono text-cyan-300">?sub_confirmation=1</span> for channels</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-[10px] text-cyan-400"></i> Custom foreground / background colors</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-[10px] text-cyan-400"></i> 512 × 512 px PNG with quiet zone</li>
+          </ul>
+        </div>
+
+        <div class="glass rounded-2xl p-5">
+          <h3 class="flex items-center gap-2 text-sm font-bold text-white"><i class="fa-solid fa-shield-halved text-cyan-400"></i> Privacy by architecture</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            No backend. No cookies. No fingerprinting. No server-side logging of your handle or URL. The QR code is
+            encoded by your own browser CPU; close the tab and the in-memory copy is gone.
+          </p>
+          <a href="privacy.html" class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+            Read the privacy policy <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+
+        <div class="glass rounded-2xl p-5">
+          <h3 class="flex items-center gap-2 text-sm font-bold text-white"><i class="fa-solid fa-lightbulb text-cyan-400"></i> Quick tips</h3>
+          <ul class="mt-2 space-y-2 text-sm leading-relaxed text-slate-400">
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Use <span class="font-mono text-cyan-300">sub_confirmation=1</span> for channel QR codes to boost subscribe rate.</li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Use a video or Shorts URL for QR codes on a specific product or flyer.</li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Print at least 2 cm wide for reliable scanning.</li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Avoid glossy laminate — glare breaks scans.</li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Test with both iPhone and Android before a print run.</li>
+          </ul>
+        </div>
+
+        <div class="glass rounded-2xl p-5">
+          <h3 class="flex items-center gap-2 text-sm font-bold text-white"><i class="fa-solid fa-qrcode text-cyan-400"></i> Other QR tools</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            Create WiFi, WhatsApp, Instagram, vCard, bulk or UPI QR codes for your shop, event, office or channel.
+          </p>
+          <div class="mt-3 flex flex-col gap-2">
+            <a href="wifi-qr.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+              WiFi QR Generator <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+            <a href="whatsapp-qr.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+              WhatsApp QR Generator <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+            <a href="instagram-qr.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+              Instagram QR Generator <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+            <a href="vcard-qr.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+              vCard QR Generator <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+            <a href="bulk-qr.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+              Bulk QR Generator <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="border-y border-white/10 bg-slate-925/60">
+  <div class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+    <h2 class="text-center text-2xl font-extrabold tracking-tight text-white sm:text-3xl">YouTube QR Code Generator — Frequently Asked Questions</h2>
+    <p class="mx-auto mt-3 max-w-2xl text-center text-[15px] leading-relaxed text-slate-400">
+      Everything you need to know about creating and using a YouTube channel, video or Shorts QR code.
+    </p>
+
+    <div class="mt-9 space-y-4">
+      <details class="group glass rounded-xl p-5 open:border-cyan-500/30" open>
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-white">
+          <span><i class="fa-solid fa-circle-question mr-2 text-cyan-400"></i>Is this YouTube QR code generator free?</span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition group-open:rotate-180"></i>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          Yes. The YouTube QR code generator on this page is completely free, requires no sign-up, no email address and
+          no account. You can create unlimited YouTube channel QR codes, video QR codes and Shorts QR codes, toggle the
+          subscribe confirmation option, customize the foreground and background colors, and download a PNG at any time.
+          The tool is supported by a single small advertisement on the page; the QR generation itself is not gated,
+          watermarked or limited in any way.
+        </p>
+      </details>
+
+      <details class="group glass rounded-xl p-5 open:border-cyan-500/30">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-white">
+          <span><i class="fa-solid fa-circle-question mr-2 text-cyan-400"></i>How does a YouTube QR code work when someone scans it?</span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition group-open:rotate-180"></i>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          The QR code encodes a standard YouTube URL. For a channel it is
+          <span class="font-mono text-cyan-300">https://www.youtube.com/@yourhandle</span>, for a video it is
+          <span class="font-mono text-cyan-300">https://www.youtube.com/watch?v=VIDEO_ID</span>, and for a Short it is
+          <span class="font-mono text-cyan-300">https://www.youtube.com/shorts/SHORT_ID</span>. When someone scans the
+          code with their phone camera, the link opens in the YouTube app if it is installed, or in a mobile browser if
+          it is not. If the app is installed, the channel or video opens directly inside YouTube — no typing, no
+          searching — so the visitor can tap Subscribe or play the video in one step.
+        </p>
+      </details>
+
+      <details class="group glass rounded-xl p-5 open:border-cyan-500/30">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-white">
+          <span><i class="fa-solid fa-circle-question mr-2 text-cyan-400"></i>What does the ?sub_confirmation=1 parameter do on a YouTube channel QR code?</span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition group-open:rotate-180"></i>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          When you add <span class="font-mono text-cyan-300">?sub_confirmation=1</span> to a YouTube channel URL, YouTube
+          shows a one-tap subscribe confirmation popup as soon as the page loads. The visitor sees a small dialog asking
+          them to confirm the subscription, and a single tap completes the subscribe. This is the standard trick for QR
+          codes printed on flyers, posters and packaging: instead of landing on the channel page and hoping the visitor
+          finds the Subscribe button, the popup appears immediately. Note that the parameter only has an effect on channel
+          URLs — it does nothing on video, Shorts or youtu.be URLs, so this generator applies it only to channel links.
+        </p>
+      </details>
+
+      <details class="group glass rounded-xl p-5 open:border-cyan-500/30">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-white">
+          <span><i class="fa-solid fa-circle-question mr-2 text-cyan-400"></i>Can I create a QR code for a YouTube Shorts video or a specific video?</span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition group-open:rotate-180"></i>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          Yes. Paste the full URL of the Short or video into the input field — for example
+          <span class="font-mono text-cyan-300">https://www.youtube.com/shorts/abc123XYZ</span> or
+          <span class="font-mono text-cyan-300">https://www.youtube.com/watch?v=abc123XYZ</span> or the short form
+          <span class="font-mono text-cyan-300">https://youtu.be/abc123XYZ</span> — and this generator encodes it exactly
+          as-is. When scanned, YouTube opens the video or Short directly inside the app. This is the easiest way to drive
+          traffic from a QR code on a flyer, poster or product packaging to a specific video without asking the visitor
+          to search your channel.
+        </p>
+      </details>
+
+      <details class="group glass rounded-xl p-5 open:border-cyan-500/30">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-white">
+          <span><i class="fa-solid fa-circle-question mr-2 text-cyan-400"></i>Where should I print or place my YouTube QR code?</span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition group-open:rotate-180"></i>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          The downloaded PNG is high resolution (512 × 512 pixels with a quiet zone), so it prints cleanly at any size
+          from a 3 cm sticker to an A4 poster. Common placements: a small sticker on a product packaging insert, a
+          business card or email signature, a flyer or poster, a trade show booth banner, a conference name badge, a book
+          or magazine insert, a workshop handout, a restaurant menu, an event programme, a TikTok or Instagram
+          cross-promotion card, or a website and email signature. Keep the code at least 2 cm wide for reliable scanning,
+          avoid glossy laminate that reflects overhead lights, and test the printed code with both an iPhone and an
+          Android phone before you print a batch.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+  <div class="glass overflow-hidden rounded-2xl p-8 text-center sm:p-12">
+    <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500/15 ring-1 ring-cyan-500/40">
+      <i class="fa-brands fa-youtube text-xl text-cyan-400"></i>
+    </span>
+    <h2 class="mt-5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">One scan. One tap. New subscriber.</h2>
+    <p class="mx-auto mt-3 max-w-2xl text-[15px] leading-relaxed text-slate-400">
+      Create a YouTube QR code for your channel, a video or a Short in seconds. Everything runs in your browser — no
+      upload, no sign-up, no watermark.
+    </p>
+    <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <a href="#generator" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-500 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:bg-cyan-400 sm:w-auto">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Open the Generator
+      </a>
+      <a href="#guide" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-slate-200 transition hover:border-cyan-500/50 sm:w-auto">
+        <i class="fa-solid fa-book-open text-cyan-400"></i> Read the Guide
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="border-t border-white/10 bg-slate-950">
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+      <div>
+        <a href="index.html" class="flex items-center gap-2.5">
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-500/15 ring-1 ring-cyan-500/40">
+            <i class="fa-solid fa-qrcode text-cyan-400"></i>
+          </span>
+          <span class="text-base font-extrabold tracking-tight text-white">Free QR <span class="text-cyan-400">Generator</span></span>
+        </a>
+        <p class="mt-3 max-w-md text-sm leading-relaxed text-slate-500">
+          Client-side QR tools that keep your data on your device. Create YouTube channel and video QR codes without
+          uploading your handle or URL anywhere.
+        </p>
+      </div>
+
+      <nav class="grid grid-cols-2 gap-x-10 gap-y-2 text-sm" aria-label="Footer navigation">
+        <a href="index.html" class="text-slate-400 transition hover:text-cyan-400">Home</a>
+        <a href="youtube-qr.html" class="text-cyan-400 transition hover:text-cyan-300">YouTube QR Generator</a>
+        <a href="wifi-qr.html" class="text-slate-400 transition hover:text-cyan-400">WiFi QR Generator</a>
+        <a href="whatsapp-qr.html" class="text-slate-400 transition hover:text-cyan-400">WhatsApp QR Generator</a>
+        <a href="instagram-qr.html" class="text-slate-400 transition hover:text-cyan-400">Instagram QR Generator</a>
+        <a href="vcard-qr.html" class="text-slate-400 transition hover:text-cyan-400">vCard QR Generator</a>
+        <a href="bulk-qr.html" class="text-slate-400 transition hover:text-cyan-400">Bulk QR Generator</a>
+        <a href="about.html" class="text-slate-400 transition hover:text-cyan-400">About</a>
+        <a href="privacy.html" class="text-slate-400 transition hover:text-cyan-400">Privacy</a>
+        <a href="contact.html" class="text-slate-400 transition hover:text-cyan-400">Contact</a>
+      </nav>
+    </div>
+
+    <div class="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row">
+      <p>&copy; <span id="year">2025</span> Free QR Generator. All rights reserved.</p>
+      <p class="text-center sm:text-right">
+        <i class="fa-solid fa-lock mr-1 text-cyan-500"></i> No tracking · No uploads · Runs entirely in your browser
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- QRCode.js CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Mobile menu ---------- */
+  var menuBtn = document.getElementById('mobileMenuBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener('click', function () {
+      var open = mobileMenu.classList.toggle('hidden') === false;
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  /* ---------- Year ---------- */
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- YouTube QR generator ---------- */
+  var inputEl    = document.getElementById('ytInput');
+  var subEl      = document.getElementById('subConfirm');
+  var fgEl       = document.getElementById('fgColor');
+  var bgEl       = document.getElementById('bgColor');
+  var qrBox      = document.getElementById('qrBox');
+  var qrEmpty    = document.getElementById('qrEmpty');
+  var dlBtn      = document.getElementById('downloadBtn');
+  var urlEl      = document.getElementById('ytUrl');
+  var copyBtn    = document.getElementById('copyLinkBtn');
+  var loadExBtn  = document.getElementById('loadExampleBtn');
+  var clearBtn   = document.getElementById('clearBtn');
+
+  if (!inputEl || !qrBox) return;
+
+  var PLACEHOLDER = 'https://www.youtube.com/@yourchannel';
+
+  /* Detect whether a URL is a channel URL (safe to apply sub_confirmation=1). */
+  function isChannelUrl(u) {
+    try {
+      var url = new URL(u);
+      var host = url.hostname.replace(/^www\./i, '').toLowerCase();
+      if (host === 'youtu.be') return false;
+      if (host.indexOf('youtube.com') === -1) return false;
+      var path = url.pathname;
+      /* watch, shorts, live, embed, v → video, not channel */
+      if (/^\/(watch|shorts|live|embed|v)(\/|$)/i.test(path)) return false;
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /* Append ?sub_confirmation=1 to a URL, preserving any existing query. */
+  function withSubConfirm(u) {
+    if (/[?&]sub_confirmation=1(&|$)/.test(u)) return u;
+    var sep = u.indexOf('?') === -1 ? '?' : '&';
+    /* Strip any fragment */
+    var hashIdx = u.indexOf('#');
+    if (hashIdx !== -1) {
+      return u.slice(0, hashIdx) + sep + 'sub_confirmation=1' + u.slice(hashIdx);
+    }
+    return u + sep + 'sub_confirmation=1';
+  }
+
+  /* Normalize whatever the user typed into a clean https:// URL.
+     - @handle            → https://www.youtube.com/@handle
+     - plainhandle        → https://www.youtube.com/@plainhandle
+     - youtube.com/…      → https://www.youtube.com/…
+     - youtu.be/…         → https://www.youtube.com/…  (kept as youtu.be to preserve the canonical redirect)
+     - http(s)://…        → used as-is
+  */
+  function buildUrl() {
+    var raw = (inputEl.value || '').trim();
+    if (!raw) return '';
+
+    /* Already a full URL */
+    if (/^https?:\/\//i.test(raw)) {
+      return raw;
+    }
+
+    /* www.… without scheme */
+    if (/^www\./i.test(raw)) {
+      return 'https://' + raw;
+    }
+
+    /* youtube.com/… or youtu.be/… without scheme */
+    if (/^(?:m\.)?(?:youtube\.com|youtu\.be)\//i.test(raw)) {
+      return 'https://' + raw;
+    }
+
+    /* @handle or plain handle */
+    var handle = raw.replace(/^@+/, '').replace(/\s+/g, '');
+    /* Strip any trailing punctuation a user might have pasted */
+    handle = handle.replace(/[\/?#]+$/, '');
+    if (!handle) return '';
+    if (!/^[A-Za-z0-9._\-]+$/.test(handle)) return '';
+
+    return 'https://www.youtube.com/@' + handle;
+  }
+
+  /* Build the final URL with sub_confirmation applied when appropriate. */
+  function buildFinalUrl() {
+    var url = buildUrl();
+    if (!url) return '';
+    if (subEl.checked && isChannelUrl(url)) {
+      return withSubConfirm(url);
+    }
+    return url;
+  }
+
+  function setDownloadEnabled(enabled) {
+    dlBtn.disabled = !enabled;
+    if (enabled) {
+      dlBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+    } else {
+      dlBtn.classList.add('opacity-50', 'cursor-not-allowed');
+    }
+  }
+
+  function showEmptyState() {
+    qrBox.innerHTML = '';
+    qrBox.classList.add('hidden');
+    qrEmpty.classList.remove('hidden');
+    setDownloadEnabled(false);
+    urlEl.textContent = PLACEHOLDER;
+  }
+
+  function renderQR() {
+    var url = buildFinalUrl();
+
+    if (!url) {
+      showEmptyState();
+      return;
+    }
+
+    urlEl.textContent = url;
+
+    var fg = fgEl.value;
+    var bg = bgEl.value;
+
+    /* Clear previous QR */
+    qrBox.innerHTML = '';
+    qrBox.style.background = bg;
+
+    try {
+      /* eslint-disable no-new */
+      new QRCode(qrBox, {
+        text: url,
+        width: 512,
+        height: 512,
+        colorDark: fg,
+        colorLight: bg,
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    } catch (err) {
+      try {
+        new QRCode(qrBox, {
+          text: url,
+          width: 320,
+          height: 320,
+          colorDark: fg,
+          colorLight: bg,
+          correctLevel: QRCode.CorrectLevel.L
+        });
+      } catch (err2) {
+        showEmptyState();
+        return;
+      }
+    }
+
+    /* qrcodejs renders both a canvas and an img. Force the canvas visible so
+       the preview is crisp and the download uses the full-resolution canvas. */
+    var cv = qrBox.querySelector('canvas');
+    var im = qrBox.querySelector('img');
+    if (cv) {
+      cv.style.display = 'block';
+      cv.style.maxWidth = '100%';
+      cv.style.height = 'auto';
+    }
+    if (im) {
+      im.style.display = 'none';
+    }
+
+    qrBox.classList.remove('hidden');
+    qrEmpty.classList.add('hidden');
+    setDownloadEnabled(true);
+  }
+
+  /* Debounce input so we don't redraw on every keystroke */
+  var debounceTimer = null;
+  function debouncedRender() {
+    if (debounceTimer) clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(renderQR, 120);
+  }
+
+  inputEl.addEventListener('input', debouncedRender);
+  subEl.addEventListener('change', renderQR);
+  fgEl.addEventListener('input', debouncedRender);
+  bgEl.addEventListener('input', debouncedRender);
+
+  /* Copy URL */
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var url = buildFinalUrl();
+      if (!url) return;
+
+      var done = function () {
+        var original = copyBtn.innerHTML;
+        copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
+        setTimeout(function () { copyBtn.innerHTML = original; }, 1600);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(function () {
+          fallbackCopy(url);
+          done();
+        });
+      } else {
+        fallbackCopy(url);
+        done();
+      }
+    });
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'absolute';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  /* Download high-res PNG with quiet zone */
+  dlBtn.addEventListener('click', function () {
+    var url = buildFinalUrl();
+    if (!url) return;
+
+    var canvas = qrBox.querySelector('canvas');
+    var bg = bgEl.value;
+
+    if (!canvas) {
+      var img = qrBox.querySelector('img');
+      if (img && img.src) {
+        var a = document.createElement('a');
+        a.href = img.src;
+        a.download = 'youtube-qr.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+      return;
+    }
+
+    var pad = 80; /* quiet zone in px */
+    var out = document.createElement('canvas');
+    out.width = canvas.width + pad * 2;
+    out.height = canvas.height + pad * 2;
+
+    var ctx = out.getContext('2d');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, out.width, out.height);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(canvas, pad, pad);
+
+    /* Build a clean filename from the URL or handle */
+    var safeName = 'youtube';
+    var raw = (inputEl.value || '').trim();
+    if (/^https?:\/\//i.test(raw) || /^(?:www\.|m\.)?(?:youtube\.com|youtu\.be)\//i.test(raw)) {
+      var fullForParse = /^https?:\/\//i.test(raw) ? raw : 'https://' + raw;
+      try {
+        var u = new URL(fullForParse);
+        var host = u.hostname.replace(/^www\./i, '').toLowerCase();
+        if (host === 'youtu.be') {
+          var seg = u.pathname.replace(/^\/+/, '').split('/')[0];
+          if (seg) safeName = 'video-' + seg;
+        } else {
+          var segs = u.pathname.split('/').filter(Boolean);
+          if (segs.length >= 2 && segs[0] === 'watch') {
+            var v = u.searchParams.get('v');
+            safeName = v ? 'video-' + v : 'youtube';
+          } else if (segs.length >= 2 && (segs[0] === 'shorts' || segs[0] === 'live' || segs[0] === 'embed')) {
+            safeName = segs[0] + '-' + segs[1];
+          } else if (segs.length >= 1 && segs[0].charAt(0) === '@') {
+            safeName = segs[0].slice(1);
+          } else if (segs.length >= 2 && segs[0] === 'channel') {
+            safeName = 'channel-' + segs[1];
+          } else if (segs.length >= 1) {
+            safeName = segs[0];
+          }
+        }
+      } catch (e) { /* keep default */ }
+    } else {
+      var handle = raw.replace(/^@+/, '').replace(/\s+/g, '').replace(/[\/?#]+$/, '');
+      if (handle) safeName = handle;
+    }
+    safeName = safeName.replace(/[^a-z0-9\-_]+/gi, '-').replace(/^-+|-+$/g, '');
+    if (!safeName) safeName = 'youtube';
+    if (safeName.length > 40) safeName = safeName.slice(0, 40);
+
+    var link = document.createElement('a');
+    link.download = 'youtube-qr-' + safeName + '.png';
+    link.href = out.toDataURL('image/png');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  });
+
+  /* Load example */
+  if (loadExBtn) {
+    loadExBtn.addEventListener('click', function () {
+      inputEl.value = '@yourchannel';
+      subEl.checked = true;
+      renderQR();
+      inputEl.focus();
+    });
+  }
+
+  /* Clear */
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function () {
+      inputEl.value = '';
+      subEl.checked = false;
+      renderQR();
+      inputEl.focus();
+    });
+  }
+
+  /* Initial state */
+  renderQR();
+})();
+</script>
+</body>
+</html>
