@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free vCard QR Code Generator — Instant Digital Business Card QR Maker</title>
+<meta name="description" content="Free vCard QR code generator. Turn your name, phone, email, company and website into a scannable vCard 3.0 QR code that saves you as a contact in one tap. 100% client-side, no upload, no sign-up, high-res PNG download.">
+<meta name="keywords" content="free vCard QR code generator, digital business card QR maker, contact QR code generator, vCard QR code, QR code for contact info, vCard 3.0 QR, business card QR code, digital business card, contactless business card, vCard QR maker">
+<meta name="author" content="Free QR Generator">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="referrer" content="no-referrer-when-downgrade" />
+<link rel="canonical" href="https://9501543997gurpreetsingh-maker.github.io/vcard-qr.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://9501543997gurpreetsingh-maker.github.io/vcard-qr.html">
+<meta property="og:title" content="Free vCard QR Code Generator — Instant Digital Business Card QR Maker">
+<meta property="og:description" content="Turn your name, phone, email, company and website into a scannable vCard 3.0 QR code. 100% client-side, no upload, high-res PNG download.">
+<meta property="og:site_name" content="Free QR Generator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free vCard QR Code Generator — Instant Digital Business Card QR Maker">
+<meta name="twitter:description" content="Turn your name, phone, email, company and website into a scannable vCard 3.0 QR code. 100% client-side, no upload, high-res PNG download.">
+<meta name="theme-color" content="#020617">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+      },
+      colors: {
+        slate: { 950: '#020617', 925: '#040b1a' }
+      }
+    }
+  }
+}
+</script>
+<style>
+  html { -webkit-text-size-adjust: 100%; }
+  body { background-color: #020617; }
+  .glow-cyan {
+    background-image:
+      radial-gradient(60rem 30rem at 50% -10%, rgba(34,211,238,.18), transparent 70%),
+      radial-gradient(40rem 20rem at 85% 10%, rgba(6,182,212,.14), transparent 70%);
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(148,163,184,.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148,163,184,.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+  .glass {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  #qrBox canvas,
+  #qrBox img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+  input::placeholder { color: #64748b; }
+  input[type="color"] {
+    -webkit-appearance: none;
+    appearance: none;
+    border: none;
+    width: 100%;
+    height: 44px;
+    background: transparent;
+    cursor: pointer;
+  }
+  input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+  input[type="color"]::-webkit-color-swatch {
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 0.5rem;
+  }
+  input[type="color"]::-moz-color-swatch {
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 0.5rem;
+  }
+  .vcard-preview {
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+</style>
+
+<!-- FAQPage JSON-LD Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this vCard QR code generator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The vCard QR code generator on this page is completely free, requires no sign-up, no email address and no account. You can create unlimited vCard QR codes, add your name, phone, email, company, job title and website, customize the foreground and background colors, and download a PNG at any time. The tool is supported by a single small advertisement on the page; the QR generation itself is not gated, watermarked or limited in any way. There is no paywall, no upgrade prompt and no trial that expires."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does a vCard QR code work when someone scans it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A vCard QR code encodes a small text block that starts with BEGIN:VCARD, includes your name, phone, email, company, job title and website, and ends with END:VCARD. When someone scans it with their phone camera, the operating system recognizes the vCard format and shows a one-tap prompt to save the contact to their address book. On iPhone (iOS 11 and later) and modern Android phones (Android 10 and later with Google Lens), the contact card appears instantly with your name and details; the visitor taps Add Contact and you are saved in their phone. Older Android devices may need a QR scanner app, but the vCard format itself is universal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a vCard QR code work on both iPhone and Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. vCard is the universal contact-exchange format used by iOS, Android, Outlook, Gmail, macOS Contacts and virtually every address book app. A vCard 3.0 QR code is read natively by the iPhone camera and by Google Lens on Android, and the contact saves into the phone's built-in Contacts app with the right fields mapped automatically. Some very old Android devices or third-party scanner apps may save the contact to a file first instead of adding it directly, but the data itself is always preserved."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a paid digital business card service to use a vCard QR code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A vCard QR code is a free, standard, static way to share your contact details without any subscription, app or landing page. The QR code encodes your contact data directly, so it works offline, has no ongoing cost, and never expires. Paid digital business card services add analytics, lead capture, custom domains and CRM integration — all useful for large sales teams, but not required for a simple, reliable, print-and-share contact card. For most professionals, realtors and freelancers, a vCard QR code printed on a business card or a name badge is the entire tool."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where should I print or place my vCard QR code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The downloaded PNG is high resolution (512x512 pixels with a quiet zone), so it prints cleanly at any size from a 2 cm sticker to an A4 poster. Common placements: the back of a paper business card, a name badge at a conference, a conference lanyard insert, a real-estate yard sign or listing flyer, a conference booth banner, an email signature or website contact page, a product packaging insert, a trade show bag insert, or a reception desk sign. Keep the code at least 2 cm wide for reliable scanning, avoid glossy laminate that reflects overhead lights, and test the printed code with both an iPhone and an Android phone before printing a batch."
+      }
+    }
+  ]
+}
+</script>
+</head>
+
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+
+<!-- ================= NAVBAR ================= -->
+<header class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur-xl">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8" aria-label="Main navigation">
+    <a href="index.html" class="flex items-center gap-2.5 group">
+      <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-500/15 ring-1 ring-cyan-500/40 transition group-hover:bg-cyan-500/25">
+        <i class="fa-solid fa-qrcode text-cyan-400"></i>
+      </span>
+      <span class="text-base font-extrabold tracking-tight text-white">Free QR <span class="text-cyan-400">Generator</span></span>
+    </a>
+
+    <div class="hidden items-center gap-0.5 xl:flex">
+      <a href="index.html" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Home</a>
+      <a href="vcard-qr.html" aria-current="page" class="rounded-lg bg-cyan-500/10 px-2.5 py-2 text-sm font-semibold text-cyan-300 ring-1 ring-cyan-500/30">vCard QR</a>
+      <a href="wifi-qr.html" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">WiFi</a>
+      <a href="whatsapp-qr.html" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">WhatsApp</a>
+      <a href="bulk-qr.html" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Bulk</a>
+      <a href="instagram-qr.html" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Instagram</a>
+      <a href="youtube-qr.html" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">YouTube</a>
+      <a href="about.html" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">About</a>
+      <a href="privacy.html" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Privacy</a>
+      <a href="contact.html" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Contact</a>
+    </div>
+
+    <button id="mobileMenuBtn" class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-300 ring-1 ring-white/10 xl:hidden" aria-label="Toggle navigation menu" aria-expanded="false">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </nav>
+
+  <div id="mobileMenu" class="hidden border-t border-white/10 bg-slate-950 px-4 py-3 xl:hidden">
+    <div class="flex flex-col gap-1">
+      <a href="index.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">Home</a>
+      <a href="vcard-qr.html" class="rounded-lg bg-cyan-500/10 px-3 py-2 text-sm font-semibold text-cyan-300">vCard QR Generator</a>
+      <a href="wifi-qr.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">WiFi QR</a>
+      <a href="whatsapp-qr.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">WhatsApp QR</a>
+      <a href="bulk-qr.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">Bulk QR</a>
+      <a href="instagram-qr.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">Instagram QR</a>
+      <a href="youtube-qr.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">YouTube QR</a>
+      <a href="about.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">About</a>
+      <a href="privacy.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">Privacy</a>
+      <a href="contact.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">Contact</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="relative overflow-hidden glow-cyan">
+  <div class="absolute inset-0 grid-bg pointer-events-none"></div>
+  <div class="relative mx-auto max-w-7xl px-4 pt-14 pb-10 sm:px-6 lg:px-8 lg:pt-20">
+    <div class="mx-auto max-w-3xl text-center">
+      <span class="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-cyan-300">
+        <i class="fa-solid fa-address-card text-[10px]"></i> 100% Client-Side · vCard 3.0 · No Sign-Up
+      </span>
+      <h1 class="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+        Free vCard QR Code Generator
+        <span class="block bg-gradient-to-r from-cyan-400 to-sky-300 bg-clip-text text-transparent">Instant Digital Business Card QR Maker</span>
+      </h1>
+      <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
+        Turn your name, phone, email, company, job title and website into a scannable vCard 3.0 QR code. One scan saves
+        you as a contact on iPhone and Android — no typing, no paper card, no app. Perfect for professionals, realtors,
+        freelancers and sales teams. Everything is generated
+        <strong class="font-semibold text-slate-200">inside your browser</strong> — your contact details never leave your
+        device.
+      </p>
+      <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="#generator" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-500 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:bg-cyan-400 sm:w-auto">
+          <i class="fa-solid fa-qrcode"></i> Create My vCard QR
+        </a>
+        <a href="#guide" class="inline-flex w-full items-center justify-center gap-2 rounded-xl glass px-6 py-3 text-sm font-semibold text-slate-200 transition hover:border-cyan-500/50 sm:w-auto">
+          <i class="fa-solid fa-book-open text-cyan-400"></i> Read the Guide
+        </a>
+      </div>
+      <p class="mt-4 text-xs text-slate-500">
+        <i class="fa-solid fa-circle-check mr-1 text-cyan-400"></i> Works on iPhone and Android · vCard 3.0 standard · High-res PNG download
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GENERATOR TOOL ================= -->
+<section id="generator" class="relative mx-auto max-w-7xl scroll-mt-24 px-4 pb-6 sm:px-6 lg:px-8">
+  <div class="glass overflow-hidden rounded-2xl shadow-2xl shadow-black/50">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
+      <div class="flex items-center gap-2.5">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/15 ring-1 ring-cyan-500/40">
+          <i class="fa-solid fa-address-card text-sm text-cyan-400"></i>
+        </span>
+        <div>
+          <h2 class="text-sm font-bold text-white">vCard QR Code Generator</h2>
+          <p class="text-[11px] text-slate-500">Live preview · updates as you type · downloads a 512px PNG with quiet zone</p>
+        </div>
+      </div>
+      <span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-semibold text-cyan-300">
+        <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-400"></span> Live
+      </span>
+    </div>
+
+    <div class="grid gap-6 p-5 lg:grid-cols-2 lg:p-6">
+      <!-- Left: inputs -->
+      <div class="space-y-4">
+        <div>
+          <label for="fullName" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-400">Full Name</label>
+          <input id="fullName" type="text" autocomplete="off" autocapitalize="words" spellcheck="false"
+            class="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-3 text-sm text-slate-100 outline-none transition focus:border-cyan-500/70 focus:ring-2 focus:ring-cyan-500/20"
+            placeholder="e.g. John Doe">
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="phone" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-400">Phone Number</label>
+            <input id="phone" type="tel" inputmode="tel" autocomplete="off" spellcheck="false"
+              class="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-3 font-mono text-sm text-slate-100 outline-none transition focus:border-cyan-500/70 focus:ring-2 focus:ring-cyan-500/20"
+              placeholder="e.g. +1 555 123 4567">
+          </div>
+          <div>
+            <label for="email" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-400">Email Address</label>
+            <input id="email" type="email" inputmode="email" autocomplete="off" spellcheck="false"
+              class="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-3 font-mono text-sm text-slate-100 outline-none transition focus:border-cyan-500/70 focus:ring-2 focus:ring-cyan-500/20"
+              placeholder="e.g. john@example.com">
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="company" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-400">Company</label>
+            <input id="company" type="text" autocomplete="off" spellcheck="false"
+              class="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-3 text-sm text-slate-100 outline-none transition focus:border-cyan-500/70 focus:ring-2 focus:ring-cyan-500/20"
+              placeholder="e.g. Acme Corp">
+          </div>
+          <div>
+            <label for="jobTitle" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-400">Job Title</label>
+            <input id="jobTitle" type="text" autocomplete="off" spellcheck="false"
+              class="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-3 text-sm text-slate-100 outline-none transition focus:border-cyan-500/70 focus:ring-2 focus:ring-cyan-500/20"
+              placeholder="e.g. Senior Engineer">
+          </div>
+        </div>
+
+        <div>
+          <label for="website" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-400">Website URL</label>
+          <input id="website" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+            class="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-3 font-mono text-sm text-slate-100 outline-none transition focus:border-cyan-500/70 focus:ring-2 focus:ring-cyan-500/20"
+            placeholder="e.g. https://johndoe.com">
+          <p class="mt-1.5 text-[11px] text-slate-500">
+            If you omit the scheme, <span class="font-mono text-cyan-300">https://</span> is added automatically.
+          </p>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="fgColor" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-400">Foreground Color</label>
+            <input id="fgColor" type="color" value="#000000">
+          </div>
+          <div>
+            <label for="bgColor" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-400">Background Color</label>
+            <input id="bgColor" type="color" value="#ffffff">
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="loadExampleBtn" type="button"
+            class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-cyan-500/40">
+            <i class="fa-solid fa-lightbulb text-cyan-400"></i> Load Example
+          </button>
+          <button id="clearBtn" type="button"
+            class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-transparent px-4 py-2.5 text-sm font-semibold text-slate-400 transition hover:border-rose-500/40 hover:text-rose-300">
+            <i class="fa-solid fa-xmark"></i> Clear
+          </button>
+        </div>
+
+        <div class="rounded-xl border border-white/10 bg-slate-950/50 p-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">vCard 3.0 Data</p>
+            <button id="copyVcardBtn" type="button"
+              class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-300 transition hover:border-cyan-500/40 hover:text-cyan-300">
+              <i class="fa-regular fa-copy"></i> Copy vCard
+            </button>
+          </div>
+          <code id="vcardPreview" class="vcard-preview mt-1.5 block font-mono text-[10px] leading-relaxed text-cyan-300">BEGIN:VCARD
+VERSION:3.0
+END:VCARD</code>
+        </div>
+
+        <div class="rounded-xl border border-white/10 bg-slate-950/50 p-3.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">What gets saved on scan</p>
+          <ul class="mt-1.5 space-y-1 text-[11px] text-slate-400">
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Full name → <span class="font-mono text-cyan-300">FN</span> and <span class="font-mono text-cyan-300">N</span></li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Phone → <span class="font-mono text-cyan-300">TEL;TYPE=CELL</span></li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Email → <span class="font-mono text-cyan-300">EMAIL;TYPE=INTERNET</span></li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Company → <span class="font-mono text-cyan-300">ORG</span></li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Job title → <span class="font-mono text-cyan-300">TITLE</span></li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Website → <span class="font-mono text-cyan-300">URL</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right: preview + download -->
+      <div class="flex flex-col">
+        <div class="glass rounded-2xl p-5 sm:p-6">
+          <div class="mb-3 flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Live QR Preview</span>
+            <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-cyan-400">
+              <i class="fa-solid fa-lock text-[10px]"></i> Generated in your browser
+            </span>
+          </div>
+
+          <div class="flex items-center justify-center">
+            <div id="qrBox" class="hidden rounded-xl p-4" style="max-width: 280px;"></div>
+            <div id="qrEmpty" class="flex h-[280px] w-full max-w-[280px] flex-col items-center justify-center rounded-xl border border-dashed border-white/15 bg-slate-950/40 text-center">
+              <i class="fa-solid fa-address-card text-3xl text-slate-600"></i>
+              <p class="mt-3 text-sm font-medium text-slate-400">Enter your name to generate</p>
+              <p class="mt-1 text-xs text-slate-500">The QR preview appears here instantly.</p>
+            </div>
+          </div>
+
+          <button id="downloadBtn" type="button" disabled
+            class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-500 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-50">
+            <i class="fa-solid fa-download"></i> Download PNG
+          </button>
+
+          <p class="mt-3 text-center text-[11px] text-slate-500">
+            512 × 512 px · with quiet zone · prints cleanly at any size
+          </p>
+
+          <!-- Monetization Ad Slot (300x250) — right below the QR download button -->
+          <div style="text-align:center; margin: 24px auto;">
+            <p style="font-size: 10px; color: #94a3b8; margin-bottom: 6px; text-transform: uppercase;">Advertisement</p>
+            <div style="min-height:250px; min-width:300px; display:inline-block;">
+              <script>
+              (function(dvsd){
+              var d = document,
+                  s = d.createElement('script'),
+                  l = d.currentScript || d.scripts[d.scripts.length - 1];
+              s.settings = dvsd || {};
+              s.src = "\/\/unfoldedtrade.com\/bLXEV.s\/doGQlm0nY\/WCci\/oeTmI9dupZhUvlVkKPKT\/c\/3\/N-z\/AGx\/MAznchtBNfz-cT3\/MhD\/EA0oMSQh";
+              s.async = true;
+              s.referrerPolicy = 'no-referrer-when-downgrade';
+              l.parentNode.insertBefore(s, l);
+              })({})
+              </script>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="mt-4 text-center text-xs text-slate-500">
+    <i class="fa-solid fa-shield-halved mr-1 text-cyan-400"></i>
+    Your contact details are processed locally in this tab. Open DevTools → Network and verify zero requests while you type.
+  </p>
+</section>
+
+<!-- ================= SEO GUIDE ================= -->
+<section id="guide" class="mx-auto max-w-7xl scroll-mt-24 px-4 py-14 sm:px-6 lg:px-8">
+  <div class="grid gap-10 lg:grid-cols-3">
+    <div class="lg:col-span-2">
+
+      <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">How Professionals, Realtors &amp; Freelancers Share Contact Info with vCard QR Codes</h2>
+      <div class="mt-5 space-y-4 text-[15px] leading-relaxed text-slate-400">
+        <p>
+          Paper business cards have a fatal flaw: they do not actually get into the address book. A card is handed over,
+          glanced at, put in a pocket, and lost. Even when someone means to save the number, the typing never happens. A
+          vCard QR code fixes that in one scan. The phone reads the code, sees a standard contact file, and offers to save
+          you as a contact in one tap. The name, phone, email, company, job title and website all land in the right fields
+          of the right app. No typing, no typos, no follow-up email asking for the details "when you get a chance".
+        </p>
+        <p>
+          The format is called <strong class="text-slate-200">vCard</strong> — an open standard maintained by the Internet
+          Mail Consortium and now supported natively by iOS, Android, Outlook, Gmail, macOS Contacts and virtually every
+          modern address book. The version used by this generator is <strong class="text-slate-200">vCard 3.0</strong>,
+          which has the widest compatibility across legacy and modern scanners. A vCard 3.0 QR code contains a small text
+          block that starts with <code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[0.85em] text-cyan-300">BEGIN:VCARD</code>,
+          lists your fields, and ends with <code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[0.85em] text-cyan-300">END:VCARD</code>.
+          When a phone scans it, the OS reads the format and shows a one-tap "Add Contact" prompt.
+        </p>
+
+        <h3 class="mt-8 text-xl font-bold text-white">What a vCard QR Code Actually Contains</h3>
+        <p>
+          A typical vCard 3.0 payload looks like this:
+          <code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[0.85em] text-cyan-300">BEGIN:VCARD / VERSION:3.0 / N:Doe;John;;; / FN:John Doe / ORG:Acme Corp / TITLE:Senior Engineer / TEL;TYPE=CELL:+1 555 123 4567 / EMAIL;TYPE=INTERNET:john@example.com / URL:https://johndoe.com / END:VCARD</code>.
+          Each line is a separate property. The <span class="font-mono text-cyan-300">N</span> property holds the structured
+          name (family, given, middle, prefix, suffix), <span class="font-mono text-cyan-300">FN</span> is the display name
+          shown in the address book, <span class="font-mono text-cyan-300">ORG</span> is the company,
+          <span class="font-mono text-cyan-300">TITLE</span> is the job title,
+          <span class="font-mono text-cyan-300">TEL</span> is the phone number, <span class="font-mono text-cyan-300">EMAIL</span>
+          is the email, and <span class="font-mono text-cyan-300">URL</span> is the website. That is it — a few dozen
+          bytes of plain text that encodes into a small, fast-scanning QR code.
+        </p>
+
+        <h3 class="mt-8 text-xl font-bold text-white">Why vCard 3.0 Is the Universal Standard</h3>
+        <p>
+          vCard has evolved through versions 2.1, 3.0 and 4.0, and the latest versions add features like photos and
+          social profiles. In practice, however, <strong class="text-slate-200">vCard 3.0</strong> is the version most
+          reliably read by older and newer devices alike. The iPhone camera has read vCard 3.0 QR codes since iOS 11, and
+          Android's Google Lens has read them for years. vCard 4.0 is supported by modern iOS but has patchier support on
+          older Android scanners and third-party apps. For a contact QR code that needs to work on any phone in the world,
+          vCard 3.0 is the safe default. That is the version this generator produces.
+        </p>
+
+        <h3 class="mt-8 text-xl font-bold text-white">Professionals &amp; Consultants: Networking Without Paper Cards</h3>
+        <p>
+          Attorneys, accountants, consultants, doctors and architects meet people at conferences, client offices and
+          networking events. They hand out business cards that get lost. A vCard QR code printed on the back of the card,
+          on the conference lanyard, or on a small sticker on a phone case lets the recipient save the contact in one
+          scan. The QR code works offline, has no expiry, and does not depend on any app or subscription. A consultant who
+          updates their phone number simply regenerates the QR code, prints a new batch, and old scans keep working because
+          the QR code only contains the current contact data.
+        </p>
+
+        <h3 class="mt-8 text-xl font-bold text-white">Realtors: Yard Signs, Open Houses &amp; Listing Flyers</h3>
+        <p>
+          Real estate is one of the highest-volume users of vCard QR codes. A yard sign with a QR code lets a passing
+          buyer or seller scan and save the agent's contact in one tap — no hunting for a pen, no typing a number from a
+          sign. The same code works on the listing flyer, on the open-house sign-in sheet, on the agent's car door decal,
+          and in the email signature. Because a yard sign is outdoors and printed at scale, the QR code needs to be large
+          and high-contrast; print it at least 8-10 cm wide on a sign so it scans reliably from a few metres away. Adding
+          a simple line of text below the code — "Scan to save my contact" — raises scan rates significantly.
+        </p>
+
+        <h3 class="mt-8 text-xl font-bold text-white">Freelancers &amp; Creators: Portfolio + Contact in One Scan</h3>
+        <p>
+          Freelancers and creators often have a website, a portfolio and multiple social profiles, and no single place to
+          put them all on a paper card. A vCard QR code solves the "where do I put my details" problem with the
+          additional benefit that the visitor actually saves the contact. The website field can point to a portfolio
+          landing page, and the phone and email fields give the recipient a direct way to reach out. A freelancer who
+          speaks at a meetup or attends a local business event hands out a single small card with a QR code — the
+          recipient scans, saves, and reaches out from the address book like any other contact.
+        </p>
+
+        <h3 class="mt-8 text-xl font-bold text-white">Sales Teams &amp; Exhibitors: Trade Show Lead Capture</h3>
+        <p>
+          Trade show booths and conference stands are where vCard QR codes shine brightest. Instead of swapping paper
+          cards with hundreds of visitors and hoping the details get typed in later, exhibitors put a large vCard QR code
+          on the booth banner and on a table stand. Visitors scan, save, and the contact lands directly in their phone —
+          no lead-capture scanner, no badge-scanning hardware, no follow-up email asking for permission to send a
+          catalogue. For a sales team, a large vCard QR code is the simplest possible lead-capture mechanism.
+        </p>
+
+        <h3 class="mt-8 text-xl font-bold text-white">How to Create a vCard QR Code in 4 Steps</h3>
+        <p>
+          <strong class="text-slate-200">Step 1 — Fill in your details.</strong> Enter your full name, phone number,
+          email address, company, job title and website URL. Only your name is strictly required — the other fields are
+          optional and you can leave any of them blank. The vCard preview below the fields updates live so you can see
+          exactly what will be encoded.
+        </p>
+        <p>
+          <strong class="text-slate-200">Step 2 — Pick colors.</strong> The default is black on white, which is the most
+          reliable. You can pick any foreground and background color — brand colors are fine as long as the contrast
+          stays strong. Test scan the preview with your phone camera before you download.
+        </p>
+        <p>
+          <strong class="text-slate-200">Step 3 — Download.</strong> Click Download PNG to get a 512 × 512 pixel image
+          with an 80-pixel quiet zone around the code. The filename is derived from your name, so
+          <span class="font-mono text-cyan-300">John Doe</span> downloads as
+          <span class="font-mono text-cyan-300">vcard-john-doe.png</span> — easy to find among your other files.
+        </p>
+        <p>
+          <strong class="text-slate-200">Step 4 — Print and place.</strong> Print at 3-5 cm wide for the back of a
+          business card, 8-10 cm for a yard sign or booth banner, and 10-15 cm for a table stand. Avoid glossy laminate
+          that reflects overhead lights. Test one printed code with an iPhone and an Android phone before you print a
+          batch, and re-print whenever your contact details change.
+        </p>
+
+        <h3 class="mt-8 text-xl font-bold text-white">Printing and Placement Best Practices</h3>
+        <p>
+          Keep the code at least 2 cm wide; below that, cameras struggle in low light. Leave the white quiet zone intact
+          — cropping it breaks scanning. Use high-contrast colors; black on white is the most reliable, and brand colors
+          are fine as long as the contrast stays strong. Add a one-line call to action like "Scan to save my contact" or
+          "Scan to add me on your phone" so the visitor knows what will happen before they point their camera. Put the
+          code where people actually stand when they want to connect: the back of a business card, the lanyard, the
+          booth banner, the yard sign, the conference bag insert, the email signature. If you print a batch of cards,
+          test one from the batch, not just the on-screen preview.
+        </p>
+
+        <h3 class="mt-8 text-xl font-bold text-white">Why 100% Client-Side vCard QR Generation Is Safer</h3>
+        <p>
+          The QR code itself is harmless. The way it is generated is not. Most free online vCard QR generators send your
+          name, phone, email, company, job title and website to a backend server, which produces a PNG and returns it —
+          and typically logs your request along the way. That means your personal contact details — including your phone
+          number and email address — are sitting in a third-party log, sometimes retained indefinitely, sometimes used
+          for marketing. For a realtor, a freelancer or a sales team, this is a direct privacy leak of the exact data the
+          QR code is supposed to help you share on your own terms.
+        </p>
+        <p>
+          This generator has no backend. The vCard is produced entirely by JavaScript running inside your browser tab,
+          using the open-source <span class="font-mono text-cyan-300">qrcodejs</span> library. Your contact fields are
+          held as JavaScript strings in the tab's memory, assembled into the vCard text, encoded into the QR pattern on
+          your own CPU, and rendered into a canvas element. When you click Download PNG, the download is produced from
+          that same canvas — the image is created locally and saved to your device without ever touching a network.
+        </p>
+        <p>
+          You can verify the claim yourself. Open DevTools (F12), switch to the Network tab, clear the log, and start
+          typing in the name field. Watch the request list. It stays empty. Click the download button. Still empty. The
+          only network request on the page is the single advertisement script. That is the standard to demand from any
+          tool that claims to be safe for your contact details — not a privacy policy, but verifiable network silence.
+        </p>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="space-y-5">
+        <div class="glass rounded-2xl p-5">
+          <h3 class="flex items-center gap-2 text-sm font-bold text-cyan-300"><i class="fa-solid fa-circle-check"></i> What this tool creates</h3>
+          <ul class="mt-3 space-y-2 text-sm text-slate-300">
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-[10px] text-cyan-400"></i> vCard 3.0 contact QR code</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-[10px] text-cyan-400"></i> Full name, phone, email, company, title, website</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-[10px] text-cyan-400"></i> Works natively on iPhone &amp; Android</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-[10px] text-cyan-400"></i> Custom foreground / background colors</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-[10px] text-cyan-400"></i> 512 × 512 px PNG with quiet zone</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-[10px] text-cyan-400"></i> Copyable vCard 3.0 text for other uses</li>
+          </ul>
+        </div>
+
+        <div class="glass rounded-2xl p-5">
+          <h3 class="flex items-center gap-2 text-sm font-bold text-white"><i class="fa-solid fa-shield-halved text-cyan-400"></i> Privacy by architecture</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            No backend. No cookies. No fingerprinting. No server-side logging of your name, phone, email or company. The
+            vCard is assembled and encoded by your own browser CPU; close the tab and the in-memory copy is gone.
+          </p>
+          <a href="privacy.html" class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+            Read the privacy policy <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+
+        <div class="glass rounded-2xl p-5">
+          <h3 class="flex items-center gap-2 text-sm font-bold text-white"><i class="fa-solid fa-lightbulb text-cyan-400"></i> Quick tips</h3>
+          <ul class="mt-2 space-y-2 text-sm leading-relaxed text-slate-400">
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Print at least 2 cm wide for reliable scanning.</li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Add a call to action: "Scan to save my contact".</li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Avoid glossy laminate — glare breaks scans.</li>
+            <li><i class="fa-solid fa-angle-right mr-1.5 text-[10px] text-cyan-400"></i> Test with both iPhone and Android before a print run.</li>
+          </ul>
+        </div>
+
+        <div class="glass rounded-2xl p-5">
+          <h3 class="flex items-center gap-2 text-sm font-bold text-white"><i class="fa-solid fa-qrcode text-cyan-400"></i> Other QR tools</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            Create WiFi, WhatsApp, Instagram, YouTube, UPI or bulk QR codes for your shop, event or office.
+          </p>
+          <div class="mt-3 flex flex-col gap-2">
+            <a href="wifi-qr.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+              WiFi QR Generator <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+            <a href="whatsapp-qr.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+              WhatsApp QR Generator <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+            <a href="instagram-qr.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+              Instagram QR Generator <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+            <a href="youtube-qr.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+              YouTube QR Generator <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+            <a href="bulk-qr.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+              Bulk QR Generator <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="border-y border-white/10 bg-slate-925/60">
+  <div class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+    <h2 class="text-center text-2xl font-extrabold tracking-tight text-white sm:text-3xl">vCard QR Code Generator — Frequently Asked Questions</h2>
+    <p class="mx-auto mt-3 max-w-2xl text-center text-[15px] leading-relaxed text-slate-400">
+      Everything you need to know about creating and using a vCard QR code as a digital business card.
+    </p>
+
+    <div class="mt-9 space-y-4">
+      <details class="group glass rounded-xl p-5 open:border-cyan-500/30" open>
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-white">
+          <span><i class="fa-solid fa-circle-question mr-2 text-cyan-400"></i>Is this vCard QR code generator free?</span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition group-open:rotate-180"></i>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          Yes. The vCard QR code generator on this page is completely free, requires no sign-up, no email address and no
+          account. You can create unlimited vCard QR codes, add your name, phone, email, company, job title and website,
+          customize the foreground and background colors, and download a PNG at any time. The tool is supported by a
+          single small advertisement on the page; the QR generation itself is not gated, watermarked or limited in any
+          way. There is no paywall, no upgrade prompt and no trial that expires.
+        </p>
+      </details>
+
+      <details class="group glass rounded-xl p-5 open:border-cyan-500/30">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-white">
+          <span><i class="fa-solid fa-circle-question mr-2 text-cyan-400"></i>How does a vCard QR code work when someone scans it?</span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition group-open:rotate-180"></i>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          A vCard QR code encodes a small text block that starts with
+          <span class="font-mono text-cyan-300">BEGIN:VCARD</span>, includes your name, phone, email, company, job title
+          and website, and ends with <span class="font-mono text-cyan-300">END:VCARD</span>. When someone scans it with
+          their phone camera, the operating system recognizes the vCard format and shows a one-tap prompt to save the
+          contact to their address book. On iPhone (iOS 11 and later) and modern Android phones (Android 10 and later
+          with Google Lens), the contact card appears instantly with your name and details; the visitor taps Add Contact
+          and you are saved in their phone. Older Android devices may need a QR scanner app, but the vCard format itself
+          is universal.
+        </p>
+      </details>
+
+      <details class="group glass rounded-xl p-5 open:border-cyan-500/30">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-white">
+          <span><i class="fa-solid fa-circle-question mr-2 text-cyan-400"></i>Does a vCard QR code work on both iPhone and Android?</span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition group-open:rotate-180"></i>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          Yes. vCard is the universal contact-exchange format used by iOS, Android, Outlook, Gmail, macOS Contacts and
+          virtually every address book app. A vCard 3.0 QR code is read natively by the iPhone camera and by Google Lens
+          on Android, and the contact saves into the phone's built-in Contacts app with the right fields mapped
+          automatically. Some very old Android devices or third-party scanner apps may save the contact to a file first
+          instead of adding it directly, but the data itself is always preserved.
+        </p>
+      </details>
+
+      <details class="group glass rounded-xl p-5 open:border-cyan-500/30">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-white">
+          <span><i class="fa-solid fa-circle-question mr-2 text-cyan-400"></i>Do I need a paid digital business card service to use a vCard QR code?</span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition group-open:rotate-180"></i>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          No. A vCard QR code is a free, standard, static way to share your contact details without any subscription, app
+          or landing page. The QR code encodes your contact data directly, so it works offline, has no ongoing cost, and
+          never expires. Paid digital business card services add analytics, lead capture, custom domains and CRM
+          integration — all useful for large sales teams, but not required for a simple, reliable, print-and-share
+          contact card. For most professionals, realtors and freelancers, a vCard QR code printed on a business card or a
+          name badge is the entire tool.
+        </p>
+      </details>
+
+      <details class="group glass rounded-xl p-5 open:border-cyan-500/30">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-white">
+          <span><i class="fa-solid fa-circle-question mr-2 text-cyan-400"></i>Where should I print or place my vCard QR code?</span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition group-open:rotate-180"></i>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          The downloaded PNG is high resolution (512 × 512 pixels with a quiet zone), so it prints cleanly at any size
+          from a 2 cm sticker to an A4 poster. Common placements: the back of a paper business card, a name badge at a
+          conference, a conference lanyard insert, a real-estate yard sign or listing flyer, a conference booth banner, an
+          email signature or website contact page, a product packaging insert, a trade show bag insert, or a reception
+          desk sign. Keep the code at least 2 cm wide for reliable scanning, avoid glossy laminate that reflects overhead
+          lights, and test the printed code with both an iPhone and an Android phone before printing a batch.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+  <div class="glass overflow-hidden rounded-2xl p-8 text-center sm:p-12">
+    <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500/15 ring-1 ring-cyan-500/40">
+      <i class="fa-solid fa-address-card text-xl text-cyan-400"></i>
+    </span>
+    <h2 class="mt-5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">One scan. Saved as a contact. No typing.</h2>
+    <p class="mx-auto mt-3 max-w-2xl text-[15px] leading-relaxed text-slate-400">
+      Create a vCard QR code for your business card, name badge, booth banner or yard sign in seconds. Everything runs in
+      your browser — no upload, no sign-up, no watermark.
+    </p>
+    <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <a href="#generator" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-500 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:bg-cyan-400 sm:w-auto">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Open the Generator
+      </a>
+      <a href="#guide" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-slate-200 transition hover:border-cyan-500/50 sm:w-auto">
+        <i class="fa-solid fa-book-open text-cyan-400"></i> Read the Guide
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="border-t border-white/10 bg-slate-950">
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+      <div>
+        <a href="index.html" class="flex items-center gap-2.5">
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-500/15 ring-1 ring-cyan-500/40">
+            <i class="fa-solid fa-qrcode text-cyan-400"></i>
+          </span>
+          <span class="text-base font-extrabold tracking-tight text-white">Free QR <span class="text-cyan-400">Generator</span></span>
+        </a>
+        <p class="mt-3 max-w-md text-sm leading-relaxed text-slate-500">
+          Client-side QR tools that keep your data on your device. Create vCard QR codes for business cards, name badges,
+          yard signs and booth banners without uploading your contact details anywhere.
+        </p>
+      </div>
+
+      <nav class="grid grid-cols-2 gap-x-10 gap-y-2 text-sm" aria-label="Footer navigation">
+        <a href="index.html" class="text-slate-400 transition hover:text-cyan-400">Home</a>
+        <a href="vcard-qr.html" class="text-cyan-400 transition hover:text-cyan-300">vCard QR Generator</a>
+        <a href="wifi-qr.html" class="text-slate-400 transition hover:text-cyan-400">WiFi QR Generator</a>
+        <a href="whatsapp-qr.html" class="text-slate-400 transition hover:text-cyan-400">WhatsApp QR Generator</a>
+        <a href="instagram-qr.html" class="text-slate-400 transition hover:text-cyan-400">Instagram QR Generator</a>
+        <a href="youtube-qr.html" class="text-slate-400 transition hover:text-cyan-400">YouTube QR Generator</a>
+        <a href="bulk-qr.html" class="text-slate-400 transition hover:text-cyan-400">Bulk QR Generator</a>
+        <a href="about.html" class="text-slate-400 transition hover:text-cyan-400">About</a>
+        <a href="privacy.html" class="text-slate-400 transition hover:text-cyan-400">Privacy</a>
+        <a href="contact.html" class="text-slate-400 transition hover:text-cyan-400">Contact</a>
+      </nav>
+    </div>
+
+    <div class="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row">
+      <p>&copy; <span id="year">2025</span> Free QR Generator. All rights reserved.</p>
+      <p class="text-center sm:text-right">
+        <i class="fa-solid fa-lock mr-1 text-cyan-500"></i> No tracking · No uploads · Runs entirely in your browser
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- QRCode.js CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Mobile menu ---------- */
+  var menuBtn = document.getElementById('mobileMenuBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener('click', function () {
+      var open = mobileMenu.classList.toggle('hidden') === false;
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  /* ---------- Year ---------- */
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- vCard QR generator ---------- */
+  var fullNameEl = document.getElementById('fullName');
+  var phoneEl    = document.getElementById('phone');
+  var emailEl    = document.getElementById('email');
+  var companyEl  = document.getElementById('company');
+  var jobTitleEl = document.getElementById('jobTitle');
+  var websiteEl  = document.getElementById('website');
+  var fgEl       = document.getElementById('fgColor');
+  var bgEl       = document.getElementById('bgColor');
+  var qrBox      = document.getElementById('qrBox');
+  var qrEmpty    = document.getElementById('qrEmpty');
+  var dlBtn      = document.getElementById('downloadBtn');
+  var vcardPrev  = document.getElementById('vcardPreview');
+  var copyBtn    = document.getElementById('copyVcardBtn');
+  var loadExBtn  = document.getElementById('loadExampleBtn');
+  var clearBtn   = document.getElementById('clearBtn');
+
+  if (!fullNameEl || !qrBox) return;
+
+  var EMPTY_VCARD = 'BEGIN:VCARD\r\nVERSION:3.0\r\nEND:VCARD';
+
+  /* Escape a text value for vCard 3.0.
+     Backslash, newline, comma, semicolon must be escaped. */
+  function esc(s) {
+    return String(s)
+      .replace(/\\/g, '\\\\')
+      .replace(/\r?\n/g, '\\n')
+      .replace(/,/g, '\\,')
+      .replace(/;/g, '\\;');
+  }
+
+  /* URI values in vCard 3.0 are not escaped; just strip newlines. */
+  function escUri(s) {
+    return String(s).replace(/\r?\n/g, '');
+  }
+
+  /* Normalize a website URL so it always has a scheme */
+  function normalizeUrl(s) {
+    var u = (s || '').trim();
+    if (!u) return '';
+    if (!/^[a-zA-Z][a-zA-Z0-9+.\-]*:\/\//.test(u)) {
+      u = 'https://' + u;
+    }
+    return u;
+  }
+
+  /* Build the vCard 3.0 text from the form fields.
+     Returns '' if there is nothing meaningful to encode. */
+  function buildVCard() {
+    var name  = (fullNameEl.value || '').trim();
+    var phone = (phoneEl.value || '').trim();
+    var email = (emailEl.value || '').trim();
+    var org   = (companyEl.value || '').trim();
+    var title = (jobTitleEl.value || '').trim();
+    var url   = normalizeUrl(websiteEl.value);
+
+    /* Require at least a name, phone or email */
+    if (!name && !phone && !email) return '';
+
+    var lines = [];
+    lines.push('BEGIN:VCARD');
+    lines.push('VERSION:3.0');
+
+    /* N and FN — N is Family;Given;Middle;Prefix;Suffix */
+    if (name) {
+      var parts = name.split(/\s+/);
+      var family, given;
+      if (parts.length === 1) {
+        family = parts[0];
+        given  = '';
+      } else {
+        family = parts[parts.length - 1];
+        given  = parts.slice(0, -1).join(' ');
+      }
+      lines.push('N:' + esc(family) + ';' + esc(given) + ';;;');
+      lines.push('FN:' + esc(name));
+    }
+
+    if (org) {
+      lines.push('ORG:' + esc(org));
+    }
+    if (title) {
+      lines.push('TITLE:' + esc(title));
+    }
+    if (phone) {
+      lines.push('TEL;TYPE=CELL:' + esc(phone));
+    }
+    if (email) {
+      lines.push('EMAIL;TYPE=INTERNET:' + esc(email));
+    }
+    if (url) {
+      lines.push('URL:' + escUri(url));
+    }
+
+    lines.push('END:VCARD');
+
+    /* vCard 3.0 uses CRLF line separators */
+    return lines.join('\r\n');
+  }
+
+  function setDownloadEnabled(enabled) {
+    dlBtn.disabled = !enabled;
+    if (enabled) {
+      dlBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+    } else {
+      dlBtn.classList.add('opacity-50', 'cursor-not-allowed');
+    }
+  }
+
+  function showEmptyState() {
+    qrBox.innerHTML = '';
+    qrBox.classList.add('hidden');
+    qrEmpty.classList.remove('hidden');
+    setDownloadEnabled(false);
+    vcardPrev.textContent = EMPTY_VCARD;
+  }
+
+  function renderQR() {
+    var vcard = buildVCard();
+
+    if (!vcard) {
+      showEmptyState();
+      return;
+    }
+
+    /* Show the vCard text in the preview block (normalize CRLF for display) */
+    vcardPrev.textContent = vcard.replace(/\r\n/g, '\n');
+
+    var fg = fgEl.value;
+    var bg = bgEl.value;
+
+    /* Clear previous QR */
+    qrBox.innerHTML = '';
+    qrBox.style.background = bg;
+
+    try {
+      /* eslint-disable no-new */
+      new QRCode(qrBox, {
+        text: vcard,
+        width: 512,
+        height: 512,
+        colorDark: fg,
+        colorLight: bg,
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    } catch (err) {
+      try {
+        new QRCode(qrBox, {
+          text: vcard,
+          width: 320,
+          height: 320,
+          colorDark: fg,
+          colorLight: bg,
+          correctLevel: QRCode.CorrectLevel.L
+        });
+      } catch (err2) {
+        showEmptyState();
+        return;
+      }
+    }
+
+    /* qrcodejs renders both a canvas and an img. Force the canvas visible so
+       the preview is crisp and the download uses the full-resolution canvas. */
+    var cv = qrBox.querySelector('canvas');
+    var im = qrBox.querySelector('img');
+    if (cv) {
+      cv.style.display = 'block';
+      cv.style.maxWidth = '100%';
+      cv.style.height = 'auto';
+    }
+    if (im) {
+      im.style.display = 'none';
+    }
+
+    qrBox.classList.remove('hidden');
+    qrEmpty.classList.add('hidden');
+    setDownloadEnabled(true);
+  }
+
+  /* Debounce input so we don't redraw on every keystroke */
+  var debounceTimer = null;
+  function debouncedRender() {
+    if (debounceTimer) clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(renderQR, 120);
+  }
+
+  fullNameEl.addEventListener('input', debouncedRender);
+  phoneEl.addEventListener('input', debouncedRender);
+  emailEl.addEventListener('input', debouncedRender);
+  companyEl.addEventListener('input', debouncedRender);
+  jobTitleEl.addEventListener('input', debouncedRender);
+  websiteEl.addEventListener('input', debouncedRender);
+  fgEl.addEventListener('input', debouncedRender);
+  bgEl.addEventListener('input', debouncedRender);
+
+  /* Copy vCard text */
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var vcard = buildVCard();
+      if (!vcard) return;
+
+      var done = function () {
+        var original = copyBtn.innerHTML;
+        copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
+        setTimeout(function () { copyBtn.innerHTML = original; }, 1600);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(vcard).then(done).catch(function () {
+          fallbackCopy(vcard);
+          done();
+        });
+      } else {
+        fallbackCopy(vcard);
+        done();
+      }
+    });
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'absolute';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  /* Download high-res PNG with quiet zone */
+  dlBtn.addEventListener('click', function () {
+    var vcard = buildVCard();
+    if (!vcard) return;
+
+    var canvas = qrBox.querySelector('canvas');
+    var bg = bgEl.value;
+
+    if (!canvas) {
+      var img = qrBox.querySelector('img');
+      if (img && img.src) {
+        var a = document.createElement('a');
+        a.href = img.src;
+        a.download = 'vcard-qr.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+      return;
+    }
+
+    var pad = 80; /* quiet zone in px */
+    var out = document.createElement('canvas');
+    out.width = canvas.width + pad * 2;
+    out.height = canvas.height + pad * 2;
+
+    var ctx = out.getContext('2d');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, out.width, out.height);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(canvas, pad, pad);
+
+    /* Filename from the full name, or fallback to email/phone */
+    var rawName = (fullNameEl.value || '').trim();
+    var rawEmail = (emailEl.value || '').trim();
+    var rawPhone = (phoneEl.value || '').trim();
+    var base = rawName || rawEmail || rawPhone || 'contact';
+    base = base.replace(/[^a-z0-9\-_]+/gi, '-').replace(/^-+|-+$/g, '');
+    if (!base) base = 'contact';
+    if (base.length > 40) base = base.slice(0, 40);
+
+    var link = document.createElement('a');
+    link.download = 'vcard-' + base + '.png';
+    link.href = out.toDataURL('image/png');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  });
+
+  /* Load example */
+  if (loadExBtn) {
+    loadExBtn.addEventListener('click', function () {
+      fullNameEl.value  = 'John Doe';
+      phoneEl.value     = '+1 555 123 4567';
+      emailEl.value     = 'john@example.com';
+      companyEl.value   = 'Acme Corp';
+      jobTitleEl.value  = 'Senior Engineer';
+      websiteEl.value   = 'https://johndoe.com';
+      renderQR();
+      fullNameEl.focus();
+    });
+  }
+
+  /* Clear */
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function () {
+      fullNameEl.value  = '';
+      phoneEl.value     = '';
+      emailEl.value     = '';
+      companyEl.value   = '';
+      jobTitleEl.value  = '';
+      websiteEl.value   = '';
+      renderQR();
+      fullNameEl.focus();
+    });
+  }
+
+  /* Initial state */
+  renderQR();
+})();
+</script>
+</body>
+</html>
